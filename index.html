@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="AgroVida: calcula, prepara y aplica A.L.O.F.A. y caldo sulfocálcico con guías interactivas, recetas ajustadas y medidas de seguridad para tu finca."/>
+<meta name="theme-color" content="#14311f"/>
+<title>AgroVida — Aprende a preparar tus propios bioinsumos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/png" href="favicon-agrovida.png"/>
+<style>
+  :root {
+    --forest:  #14311f;
+    --moss:    #2a5c3f;
+    --fern:    #4a9068;
+    --sage:    #8dc4a4;
+    --mist:    #e8f4ed;
+    --cream:   #faf8f2;
+    --amber:   #c98a2e;
+    --amber-lt:#f0c97a;
+    --sulfur:  #d4b840;
+    --white:   #ffffff;
+    --ink:     #1a2820;
+    --mid:     #4a6359;
+    --soft:    #8fa99a;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Instrument Sans', sans-serif; background:var(--cream); color:var(--ink); overflow-x:hidden; }
+
+  /* NAV */
+  nav {
+    position:fixed; inset:0 0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:.9rem 1.5rem;
+    background:rgba(20,49,31,.97);
+    backdrop-filter:blur(16px);
+    z-index:999; gap:1rem;
+  }
+  .nav-brand { display:inline-flex; align-items:center; gap:.6rem; text-decoration:none; flex:0 0 auto; }
+  .nav-brand-icon { display:block; width:auto; height:38px; }
+  .nav-brand-word { display:block; width:auto; height:27px; }
+  .nav-links { display:flex; gap:.2rem; list-style:none; }
+  .nav-links a { color:rgba(255,255,255,.7); text-decoration:none; font-size:.82rem; font-weight:500; padding:.4rem .8rem; border-radius:50px; transition:.2s; white-space:nowrap; }
+  .nav-links a:hover { background:rgba(255,255,255,.1); color:#fff; }
+  .burger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:.5rem; }
+  .burger span { display:block; width:24px; height:2px; background:var(--sage); border-radius:2px; transition:.3s; }
+  .burger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity:0; }
+  .burger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+  /* HERO */
+  #hero {
+    min-height:100svh; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:8rem 1.5rem 4.5rem; color:#fff;
+    background:
+      radial-gradient(circle at 8% 18%, rgba(141,196,164,.16) 0%, transparent 26rem),
+      radial-gradient(circle at 92% 8%, rgba(212,184,64,.12) 0%, transparent 24rem),
+      linear-gradient(145deg, #0a2014 0%, #12331f 48%, #1b472e 100%);
+  }
+  #hero::before {
+    content:''; position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:linear-gradient(to bottom, #000 0%, transparent 78%);
+  }
+  #hero::after {
+    content:''; position:absolute; width:34rem; height:34rem; border-radius:50%;
+    right:-12rem; bottom:-18rem; pointer-events:none;
+    border:1px solid rgba(240,201,122,.18);
+    box-shadow:0 0 0 5rem rgba(240,201,122,.035), 0 0 0 10rem rgba(141,196,164,.03);
+  }
+
+  .hero-shell {
+    position:relative; z-index:1; width:100%; max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.82fr);
+    gap:4.5rem; align-items:center;
+  }
+  .hero-copy { max-width:650px; animation:fadeUp .8s ease both; }
+  .hero-eyebrow {
+    display:inline-flex; align-items:center; gap:.7rem; margin-bottom:1.5rem;
+    color:var(--sage); font-size:.7rem; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+  }
+  .hero-eyebrow::before { content:''; width:28px; height:1px; background:var(--amber-lt); }
+  .hero-h1 {
+    font-family:'Fraunces',serif; font-size:clamp(2.8rem,5.2vw,5rem); font-weight:900;
+    line-height:.99; letter-spacing:-.02em; margin-bottom:1.5rem;
+  }
+  .hero-h1 em { font-style:italic; color:var(--amber-lt); }
+  .hero-sub {
+    color:rgba(255,255,255,.72); font-size:clamp(.98rem,1.4vw,1.12rem);
+    line-height:1.8; max-width:565px; margin-bottom:2.1rem;
+  }
+  .hero-sub strong { color:#fff; font-weight:600; }
+  .hero-ctas { display:flex; gap:.8rem; flex-wrap:wrap; margin-bottom:2.7rem; }
+  .hero-btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+    padding:.85rem 1.4rem; border-radius:50px; font-size:.87rem; font-weight:600;
+    text-decoration:none; transition:transform .25s ease, background .25s ease, border-color .25s ease;
+  }
+  .hero-btn--primary { background:var(--amber-lt); color:#182a1e; box-shadow:0 10px 30px rgba(240,201,122,.15); }
+  .hero-btn--primary:hover { background:#f8dda2; transform:translateY(-2px); }
+  .hero-btn--secondary { border:1px solid rgba(255,255,255,.3); color:#fff; }
+  .hero-btn--secondary:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.55); transform:translateY(-2px); }
+  .hero-facts {
+    display:flex; flex-wrap:wrap; list-style:none;
+    border-top:1px solid rgba(255,255,255,.13); padding-top:1.35rem;
+  }
+  .hero-facts li {
+    display:flex; flex-direction:column; gap:.15rem;
+    padding-right:1.6rem; margin-right:1.6rem; border-right:1px solid rgba(255,255,255,.13);
+  }
+  .hero-facts li:last-child { border-right:0; margin-right:0; padding-right:0; }
+  .hero-facts strong { font-family:'Fraunces',serif; font-size:1.3rem; color:#fff; line-height:1.1; }
+  .hero-facts span { font-size:.64rem; letter-spacing:1.2px; text-transform:uppercase; color:rgba(255,255,255,.45); }
+
+  .hero-panel {
+    position:relative; background:#f7f3e9; color:var(--ink);
+    border:1px solid rgba(255,255,255,.45); border-radius:26px; padding:1.5rem;
+    box-shadow:0 32px 80px rgba(0,0,0,.3);
+    animation:fadeUp .9s .15s ease both;
+  }
+  .hero-panel-head {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:.15rem .25rem 1.05rem; border-bottom:1px solid rgba(20,49,31,.14); margin-bottom:.35rem;
+  }
+  .hero-panel-head span:first-child { font-size:.66rem; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; color:var(--mid); }
+  .hero-panel-count { font-family:'Fraunces',serif; font-size:1.35rem; color:var(--fern); }
+  .recipe-preview {
+    display:flex; align-items:flex-start; gap:.9rem; padding:1.15rem .25rem;
+    color:inherit; text-decoration:none; border-bottom:1px solid rgba(20,49,31,.1);
+    transition:padding .2s ease, background .2s ease;
+  }
+  .recipe-preview:hover { padding-left:.55rem; }
+  .recipe-preview-icon {
+    width:46px; height:46px; flex-shrink:0; border-radius:14px;
+    display:grid; place-items:center; font-size:1.3rem; background:var(--mist);
+  }
+  .recipe-preview--caldo .recipe-preview-icon { background:#f6e8ca; }
+  .recipe-preview-body { display:flex; flex-direction:column; gap:.18rem; flex:1; }
+  .recipe-preview-kicker { font-size:.63rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--fern); }
+  .recipe-preview--caldo .recipe-preview-kicker { color:var(--amber); }
+  .recipe-preview-body strong { font-family:'Fraunces',serif; font-size:1.45rem; line-height:1.12; color:var(--forest); }
+  .recipe-preview-meta { font-size:.74rem; color:var(--mid); line-height:1.45; }
+  .recipe-preview-arrow { align-self:center; color:var(--forest); font-size:1.1rem; transition:transform .2s ease; }
+  .recipe-preview:hover .recipe-preview-arrow { transform:translateX(4px); }
+  .hero-panel-note { padding:1rem .25rem .1rem; color:var(--mid); font-size:.7rem; line-height:1.6; }
+  .hero-panel-note a { color:var(--moss); font-weight:600; }
+
+  .hero-bottom {
+    position:relative; z-index:1; width:100%; max-width:1180px; margin:3.2rem auto 0;
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    color:rgba(255,255,255,.38); font-size:.65rem; letter-spacing:1.6px; text-transform:uppercase;
+  }
+  .hero-scroll { display:inline-flex; align-items:center; gap:.65rem; color:rgba(255,255,255,.55); text-decoration:none; transition:color .2s; }
+  .hero-scroll span { display:grid; place-items:center; width:28px; height:28px; border:1px solid rgba(255,255,255,.22); border-radius:50%; }
+  .hero-scroll:hover { color:#fff; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* CÓMO FUNCIONA */
+  #como-funciona { background:var(--cream); padding:4.5rem 1.5rem; }
+  .how-head { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:3rem; align-items:end; }
+  .how-head .s-title { margin-bottom:0; }
+  .how-lead { color:var(--mid); font-size:.95rem; line-height:1.75; padding-bottom:.2rem; }
+  .how-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:2.5rem;
+    background:rgba(20,49,31,.12); border:1px solid rgba(20,49,31,.12);
+    border-radius:20px; overflow:hidden;
+  }
+  .how-step { background:#fff; padding:2rem 1.75rem; }
+  .how-step-num { display:block; margin-bottom:1.1rem; font-size:.7rem; font-weight:700; letter-spacing:1.8px; color:var(--amber); }
+  .how-step h3 { font-family:'Fraunces',serif; font-size:1.15rem; color:var(--forest); margin-bottom:.55rem; }
+  .how-step p { color:var(--mid); font-size:.86rem; line-height:1.7; }
+
+  /* SECTIONS */
+  section { padding:5rem 1.5rem; }
+  .container { max-width:1080px; margin:0 auto; }
+  .s-tag { font-size:.72rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--fern); margin-bottom:.6rem; }
+  .s-title { font-family:'Fraunces',serif; font-size:clamp(1.8rem,4vw,2.8rem); font-weight:900; line-height:1.15; color:var(--forest); margin-bottom:1rem; }
+  .s-title em { font-style:italic; color:var(--fern); }
+  .s-line { width:48px; height:3px; background:var(--amber); border-radius:2px; margin-bottom:2.5rem; }
+  .s-desc { color:var(--mid); line-height:1.75; font-size:1rem; max-width:640px; margin-bottom:2.5rem; }
+
+  /* REVEAL */
+  .js .reveal { opacity:0; transform:translateY(28px); transition:.65s ease; }
+  .js .reveal.in { opacity:1; transform:translateY(0); }
+
+  /* AGRO */
+  #agro { background:var(--forest); }
+  #agro .s-tag { color:var(--sage); }
+  #agro .s-title { color:#fff; }
+  #agro .s-desc { color:rgba(255,255,255,.65); max-width:100%; }
+  .agro-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.25rem; margin-top:1rem; }
+  .agro-card { background:rgba(255,255,255,.05); border:1px solid rgba(141,196,164,.18); border-radius:18px; padding:1.75rem; transition:.3s; }
+  .agro-card:hover { background:rgba(255,255,255,.09); transform:translateY(-4px); }
+  .agro-icon { font-size:2rem; margin-bottom:1rem; }
+  .agro-card h3 { font-family:'Fraunces',serif; color:var(--sage); font-size:1.1rem; margin-bottom:.6rem; }
+  .agro-card p { color:rgba(255,255,255,.6); font-size:.88rem; line-height:1.7; }
+  .agro-quote { margin-top:2.5rem; border-left:3px solid var(--amber); padding:1rem 1.5rem; background:rgba(212,184,64,.08); border-radius:0 12px 12px 0; }
+  .agro-quote p { color:rgba(255,255,255,.75); font-style:italic; line-height:1.75; font-family:'Fraunces',serif; font-size:1.05rem; }
+
+  /* TABS */
+  .tabs-wrapper { margin-bottom:2rem; }
+  .tabs { display:inline-flex; background:rgba(20,49,31,.07); border-radius:50px; padding:.3rem; gap:.2rem; flex-wrap:wrap; }
+  .tab-btn { font-family:'Instrument Sans',sans-serif; font-weight:600; font-size:.83rem; padding:.5rem 1.1rem; border-radius:50px; border:none; cursor:pointer; background:transparent; color:var(--mid); transition:.25s; white-space:nowrap; }
+  .tab-btn.active { background:#fff; color:var(--forest); box-shadow:0 2px 12px rgba(0,0,0,.1); }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; animation:fadeUp .3s ease both; }
+
+  /* ALOFA */
+  #alofa { background:var(--cream); }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:3.5rem; align-items:start; }
+  @media(min-width:901px){
+    #caldo .two-col > div:first-child { position:sticky; top:90px; }
+  }
+
+  .ingredient-list { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.5rem; }
+  .chip { display:inline-flex; align-items:center; gap:.4rem; background:var(--mist); border:1px solid rgba(74,144,104,.2); color:var(--moss); font-size:.82rem; font-weight:500; padding:.4rem .9rem; border-radius:50px; }
+
+  .steps { display:flex; flex-direction:column; gap:0; }
+  .step { display:flex; gap:1.25rem; position:relative; padding-bottom:1.5rem; }
+  .step:last-child { padding-bottom:0; }
+  .step-left { display:flex; flex-direction:column; align-items:center; }
+  .step-num { width:36px; height:36px; min-width:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; color:#fff; }
+  .step-line { flex:1; width:2px; background:linear-gradient(to bottom,var(--fern),transparent); margin-top:.4rem; min-height:24px; }
+  .step:last-child .step-line { display:none; }
+  .step-body { padding-top:.35rem; }
+  .step-body h4 { font-weight:600; font-size:.95rem; margin-bottom:.3rem; color:var(--forest); }
+  .step-body p { font-size:.87rem; color:var(--mid); line-height:1.6; }
+
+  .info-panel { background:#fff; border:1px solid rgba(74,144,104,.15); border-radius:20px; padding:1.75rem; box-shadow:0 4px 32px rgba(20,49,31,.07); }
+  .info-panel h3 { font-family:'Fraunces',serif; font-size:1.1rem; color:var(--forest); margin-bottom:1.25rem; }
+  .benefit-row { display:flex; align-items:flex-start; gap:.75rem; padding:.6rem 0; border-bottom:1px solid rgba(74,144,104,.1); font-size:.88rem; color:var(--ink); line-height:1.5; }
+  .benefit-row:last-child { border-bottom:none; }
+  .dot { width:8px; height:8px; min-width:8px; border-radius:50%; background:var(--fern); margin-top:.35rem; }
+
+  .stats-row { display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem; }
+  .stat-box { flex:1; min-width:110px; text-align:center; background:var(--mist); border-radius:14px; padding:1.25rem .75rem; }
+  .stat-num { font-family:'Fraunces',serif; font-size:2rem; font-weight:900; color:var(--fern); }
+  .stat-lbl { font-size:.72rem; color:var(--mid); margin-top:.2rem; line-height:1.4; }
+
+  /* CALDO */
+  #caldo { background:var(--forest); }
+  #caldo .s-tag { color:var(--sage); }
+  #caldo .s-title { color:#fff; }
+  #caldo .s-line { background:var(--sulfur); }
+  #caldo .s-desc { color:rgba(255,255,255,.65); }
+  #caldo .tabs { background:rgba(255,255,255,.08); }
+  #caldo .tab-btn { color:rgba(255,255,255,.5); }
+  #caldo .tab-btn.active { color:var(--forest); }
+  #caldo .info-panel { background:rgba(255,255,255,.06); border-color:rgba(212,184,64,.2); box-shadow:none; }
+  #caldo .info-panel h3 { color:var(--sulfur); }
+  #caldo .benefit-row { color:rgba(255,255,255,.8); border-color:rgba(255,255,255,.08); }
+  #caldo .chip { background:rgba(212,184,64,.12); border-color:rgba(212,184,64,.25); color:var(--amber-lt); }
+  #caldo .step-body h4 { color:var(--sage); }
+  #caldo .step-body p { color:rgba(255,255,255,.55); }
+  #caldo .step-body p strong { color:var(--sage); }
+  #caldo .stat-box { background:rgba(255,255,255,.07); }
+  #caldo .stat-num { color:var(--sulfur); }
+  #caldo .stat-lbl { color:rgba(255,255,255,.5); }
+
+  .warn-box { margin-top:1.75rem; background:rgba(212,184,64,.12); border:1px solid rgba(212,184,64,.3); border-radius:14px; padding:1.25rem 1.5rem; }
+  .warn-box h4 { color:var(--amber-lt); font-size:.85rem; font-weight:700; display:flex; align-items:center; gap:.5rem; margin-bottom:.75rem; }
+  .warn-box ul { list-style:none; }
+  .warn-box li { font-size:.83rem; color:rgba(255,255,255,.65); padding:.25rem 0 .25rem 1.1rem; position:relative; line-height:1.5; }
+  .warn-box li::before { content:'⚠'; position:absolute; left:0; font-size:.7rem; top:.3rem; }
+  .warn-note { margin-top:.9rem; padding-top:.8rem; border-top:1px solid rgba(212,184,64,.2); font-size:.74rem; line-height:1.5; color:rgba(255,255,255,.55); }
+
+  /* TIPS */
+  #tips { background:var(--mist); }
+  .tips-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.25rem; margin-top:2rem; }
+  .tip-card { background:#fff; border-radius:18px; padding:1.75rem; border:1px solid rgba(74,144,104,.12); box-shadow:0 2px 16px rgba(20,49,31,.05); transition:.3s; }
+  .tip-card:hover { transform:translateY(-4px); box-shadow:0 8px 28px rgba(20,49,31,.1); }
+  .tip-icon { font-size:2rem; margin-bottom:1rem; }
+  .tip-card h3 { font-family:'Fraunces',serif; font-size:1rem; color:var(--forest); margin-bottom:.5rem; }
+  .tip-card p { font-size:.86rem; color:var(--mid); line-height:1.65; }
+
+  /* FOOTER */
+  footer { background:#0c1e13; padding:3rem 1.5rem; text-align:center; }
+  .foot-logo { display:block; width:180px; max-width:70%; height:auto; margin:0 auto; }
+  .foot-line { width:40px; height:2px; background:var(--fern); border-radius:2px; margin:.9rem auto; }
+  footer p { color:rgba(255,255,255,.3); font-size:.82rem; line-height:1.7; }
+
+  /* UTILIDADES */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; font-family:'Instrument Sans',sans-serif; font-size:.88rem; font-weight:600; padding:.75rem 1.25rem; border-radius:50px; border:1px solid transparent; cursor:pointer; text-decoration:none; transition:transform .2s ease, background .2s ease, border-color .2s ease; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn-primary { background:var(--fern); color:#fff; box-shadow:0 5px 18px rgba(74,144,104,.3); }
+  .btn-primary:hover { background:var(--moss); }
+  .btn-secondary { background:#fff; color:var(--forest); border-color:rgba(20,49,31,.15); }
+  .btn-secondary:hover { border-color:var(--fern); }
+  .btn-ghost { background:transparent; color:var(--moss); border-color:rgba(74,144,104,.3); }
+  .text-link { color:var(--moss); font-weight:600; font-size:.85rem; text-decoration:none; }
+  .text-link:hover { text-decoration:underline; }
+  :focus-visible { outline:3px solid var(--amber); outline-offset:3px; }
+  .skip-link { position:absolute; left:1rem; top:-100px; z-index:1000; background:#fff; color:var(--forest); padding:.75rem 1rem; border-radius:8px; font-weight:600; transition:top .2s; }
+  .skip-link:focus { top:1rem; }
+  section[id] { scroll-margin-top:80px; }
+  .nav-links a.active { background:rgba(255,255,255,.1); color:#fff; }
+
+  /* CALCULADORA */
+  .calc-card { background:linear-gradient(135deg, #10291b 0%, #1b422b 100%); border-radius:26px; padding:2rem; color:#fff; box-shadow:0 20px 50px rgba(20,49,31,.18); margin-bottom:3.5rem; position:relative; overflow:hidden; }
+  .calc-card::before { content:''; position:absolute; width:220px; height:220px; border-radius:50%; background:rgba(141,196,164,.08); top:-80px; right:-60px; pointer-events:none; }
+  .calc-head { display:flex; justify-content:space-between; gap:1.5rem; align-items:flex-start; margin-bottom:2rem; position:relative; }
+  .calc-kicker { color:var(--amber-lt); font-size:.7rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:.5rem; }
+  .calc-head h3 { font-family:'Fraunces',serif; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.15; margin-bottom:.5rem; }
+  .calc-head p { color:rgba(255,255,255,.65); font-size:.9rem; line-height:1.6; max-width:520px; }
+  .calc-base-badge { flex:0 0 auto; background:rgba(240,201,122,.12); border:1px solid rgba(240,201,122,.3); color:var(--amber-lt); border-radius:50px; padding:.45rem .9rem; font-size:.72rem; font-weight:600; white-space:nowrap; }
+  .calc-grid { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:2rem; position:relative; }
+  .calc-controls { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:1.5rem; align-self:start; }
+  .calc-label { display:block; font-size:.78rem; font-weight:700; letter-spacing:.5px; color:var(--sage); margin-bottom:.5rem; }
+  .volume-display { display:flex; align-items:baseline; gap:.45rem; margin-bottom:.75rem; }
+  .volume-display output { font-family:'Fraunces',serif; font-size:clamp(2.5rem,6vw,3.8rem); font-weight:900; line-height:1; color:#fff; font-variant-numeric:tabular-nums; }
+  .volume-display span { color:rgba(255,255,255,.55); font-size:.9rem; }
+  .volume-range { width:100%; accent-color:var(--amber-lt); cursor:pointer; margin:.25rem 0 1.1rem; }
+  .preset-row { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1.25rem; }
+  .preset-btn { font-family:inherit; font-size:.78rem; font-weight:600; color:rgba(255,255,255,.7); background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:50px; padding:.4rem .75rem; cursor:pointer; transition:.2s; }
+  .preset-btn:hover, .preset-btn.is-active { background:var(--amber-lt); border-color:var(--amber-lt); color:var(--forest); }
+  .number-field { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-top:1px solid rgba(255,255,255,.1); padding-top:1rem; }
+  .number-field label { font-size:.78rem; color:rgba(255,255,255,.6); }
+  .number-input-wrap { display:flex; align-items:center; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:12px; overflow:hidden; }
+  .number-input-wrap input { width:80px; background:transparent; border:none; color:#fff; font-family:inherit; font-size:1rem; font-weight:600; padding:.55rem .25rem .55rem .75rem; outline:none; }
+  .number-input-wrap span { color:rgba(255,255,255,.5); font-size:.8rem; padding-right:.75rem; }
+  .calc-help { font-size:.72rem; color:rgba(255,255,255,.45); line-height:1.5; margin-top:.75rem; }
+  .calc-live { min-height:1.2rem; font-size:.75rem; color:var(--sage); margin-top:.4rem; }
+  .calc-results { min-width:0; }
+  .result-summary { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-bottom:1rem; }
+  .result-box { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:.9rem 1rem; }
+  .result-box span { display:block; font-size:.68rem; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,.45); margin-bottom:.3rem; }
+  .result-box strong { display:block; font-family:'Fraunces',serif; font-size:1.35rem; color:var(--amber-lt); }
+  .result-box small { display:block; font-size:.68rem; color:rgba(255,255,255,.45); margin-top:.2rem; }
+  .ingredient-table { background:#fff; border-radius:16px; overflow-y:auto; overflow-x:hidden; max-height:540px; scrollbar-width:thin; }
+  .ingredient-row { display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:center; padding:.8rem 1rem; border-bottom:1px solid rgba(20,49,31,.08); color:var(--ink); }
+  .ingredient-row:last-child { border-bottom:none; }
+  .ingredient-head { position:sticky; top:0; z-index:2; background:var(--mist); color:var(--moss); font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; padding:.55rem 1rem; }
+  .ingredient-name { display:flex; align-items:center; gap:.7rem; min-width:0; }
+  .ingredient-emoji { font-size:1.1rem; }
+  .ingredient-name strong { display:block; font-size:.85rem; color:var(--forest); }
+  .ingredient-name small { display:block; font-size:.7rem; color:var(--mid); margin-top:.1rem; }
+  .ingredient-amount { font-size:.9rem; color:var(--forest); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .ingredient-amount strong { font-weight:700; }
+  .ingredient-amount span { color:var(--mid); font-size:.78rem; }
+  .calc-actions { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem; }
+  .calc-actions .btn { font-size:.8rem; padding:.65rem 1rem; }
+  .copy-feedback { min-height:1rem; font-size:.72rem; color:var(--sage); margin-top:.5rem; }
+
+  /* Calculadora del caldo */
+  .calc-card--caldo { background:linear-gradient(135deg, #0b2114 0%, #173b25 100%); border:1px solid rgba(212,184,64,.22); }
+  .calc-card--caldo .calc-kicker { color:var(--sulfur); }
+  .calc-card--caldo .volume-range { accent-color:var(--sulfur); }
+  .calc-card--caldo .result-box strong { color:var(--sulfur); }
+  .caldo-preset { font-family:inherit; font-size:.78rem; font-weight:600; color:rgba(255,255,255,.7); background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:50px; padding:.4rem .75rem; cursor:pointer; transition:.2s; }
+  .caldo-preset:hover, .caldo-preset.is-active { background:var(--sulfur); border-color:var(--sulfur); color:var(--forest); }
+  .caldo-app-grid { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:1rem; align-items:end; }
+  .caldo-app-field label { display:block; font-size:.75rem; font-weight:600; color:var(--moss); margin-bottom:.4rem; }
+  .caldo-app-field input { width:100%; padding:.65rem .75rem; border:1px solid rgba(20,49,31,.15); border-radius:10px; font-family:inherit; font-size:.9rem; color:var(--forest); background:var(--cream); }
+  .caldo-app-field input:focus { outline:2px solid rgba(74,144,104,.45); outline-offset:1px; }
+  .caldo-app-field .calc-help { color:var(--mid); }
+
+  /* INGREDIENTES Y PASOS */
+  .tab-intro { font-size:.85rem; color:var(--mid); line-height:1.65; margin-bottom:1rem; }
+  .ingredient-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+  .ingredient-card { background:#fff; border:1px solid rgba(74,144,104,.14); border-radius:14px; padding:1rem; }
+  .ingredient-card > span { font-size:1.4rem; display:block; margin-bottom:.4rem; }
+  .ingredient-card h4 { font-size:.85rem; color:var(--forest); margin-bottom:.25rem; }
+  .ingredient-card p { font-size:.76rem; color:var(--mid); line-height:1.5; }
+  .steps-progress { background:#fff; border:1px solid rgba(74,144,104,.14); border-radius:14px; padding:1rem 1.1rem; margin-bottom:1.25rem; }
+  .steps-progress-text { display:flex; justify-content:space-between; gap:1rem; margin-bottom:.6rem; }
+  .steps-progress-text strong { font-size:.8rem; color:var(--forest); }
+  .steps-progress-text span { font-size:.7rem; color:var(--mid); }
+  .steps-progress progress { width:100%; height:8px; accent-color:var(--fern); }
+  .step-check { display:inline-flex; align-items:center; gap:.45rem; margin-top:.6rem; font-size:.75rem; color:var(--moss); cursor:pointer; }
+  .step-check input { accent-color:var(--fern); width:16px; height:16px; }
+  #resetStepsBtn { margin-top:1rem; }
+
+  /* CALCULADORA DE APLICACIÓN */
+  .app-calculator { background:#fff; border:1px solid rgba(74,144,104,.14); border-radius:18px; padding:1.5rem; margin-bottom:1.5rem; }
+  .app-calculator h3 { font-family:'Fraunces',serif; font-size:1.15rem; color:var(--forest); margin-bottom:.4rem; }
+  .app-calculator > p { font-size:.82rem; color:var(--mid); line-height:1.6; margin-bottom:1rem; }
+  .app-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:1rem; }
+  .app-grid label { font-size:.75rem; font-weight:600; color:var(--moss); }
+  .app-grid input[type="number"] { width:100%; margin-top:.4rem; padding:.6rem .7rem; border:1px solid rgba(20,49,31,.15); border-radius:10px; font-family:inherit; font-size:.9rem; color:var(--forest); background:var(--cream); }
+  .app-type { border:none; }
+  .app-type legend { font-size:.75rem; font-weight:600; color:var(--moss); margin-bottom:.4rem; }
+  .app-type label { display:flex; align-items:center; gap:.5rem; padding:.55rem .65rem; border:1px solid rgba(20,49,31,.12); border-radius:10px; margin-bottom:.4rem; font-weight:500; color:var(--ink); cursor:pointer; }
+  .app-type label span { font-size:.68rem; color:var(--mid); margin-left:auto; }
+  .app-type input { accent-color:var(--fern); }
+  .app-results { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin-top:1rem; }
+  .app-results div { background:var(--mist); border-radius:10px; padding:.6rem .7rem; }
+  .app-results span { display:block; font-size:.65rem; text-transform:uppercase; letter-spacing:.5px; color:var(--mid); margin-bottom:.2rem; }
+  .app-results strong { font-size:.95rem; color:var(--forest); }
+  .app-note { font-size:.72rem; color:var(--moss); background:rgba(201,138,46,.1); border-left:3px solid var(--amber); padding:.6rem .75rem; border-radius:0 8px 8px 0; margin-top:1rem; line-height:1.5; }
+
+  /* SEGURIDAD */
+  .safety-mini { margin-top:1.25rem; background:#fff; border:1px solid rgba(201,138,46,.3); border-radius:18px; padding:1.4rem; }
+  .safety-mini-head { display:flex; align-items:center; gap:.6rem; margin-bottom:.6rem; flex-wrap:wrap; }
+  .safety-mini-head h3 { font-family:'Fraunces',serif; font-size:1.05rem; color:var(--forest); }
+  .risk-badge { display:inline-flex; align-items:center; gap:.3rem; font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; padding:.3rem .55rem; border-radius:50px; }
+  .risk-medium { background:rgba(201,138,46,.14); color:#8a5a13; border:1px solid rgba(201,138,46,.3); }
+  .risk-high { background:rgba(180,55,45,.12); color:#8f2b24; border:1px solid rgba(180,55,45,.3); }
+  .risk-on-dark { background:rgba(255,140,120,.12); color:#ffb4a8; border-color:rgba(255,140,120,.35); }
+  .safety-mini p { font-size:.8rem; color:var(--mid); line-height:1.6; margin-bottom:.6rem; }
+  .check-list { list-style:none; display:flex; flex-direction:column; gap:.45rem; }
+  .check-list li { position:relative; padding-left:1.4rem; font-size:.78rem; color:var(--mid); line-height:1.5; }
+  .check-list li::before { content:'✓'; position:absolute; left:0; color:var(--fern); font-weight:700; }
+  #seguridad { background:#f4efe3; }
+  .risk-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:2rem; }
+  .risk-card { background:#fff; border-radius:16px; padding:1.25rem; border:1px solid rgba(20,49,31,.08); box-shadow:0 2px 14px rgba(20,49,31,.04); }
+  .risk-icon { font-size:1.6rem; display:block; margin-bottom:.5rem; }
+  .risk-card h3 { font-family:'Fraunces',serif; font-size:.98rem; color:var(--forest); margin-bottom:.5rem; }
+  .risk-card ul { list-style:none; display:flex; flex-direction:column; gap:.35rem; }
+  .risk-card li { font-size:.74rem; color:var(--mid); line-height:1.5; padding-left:.8rem; position:relative; }
+  .risk-card li::before { content:''; width:4px; height:4px; border-radius:50%; background:var(--amber); position:absolute; left:0; top:.45rem; }
+  .safety-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:1.25rem; margin-bottom:2rem; }
+  .safety-block { background:#fff; border-radius:18px; padding:1.5rem; border:1px solid rgba(20,49,31,.08); }
+  .safety-block h3 { font-family:'Fraunces',serif; font-size:1.15rem; color:var(--forest); margin-bottom:1rem; }
+  .ppe-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.65rem; }
+  .ppe-item { background:var(--mist); border-radius:12px; padding:.75rem; }
+  .ppe-item > span { font-size:1.2rem; display:block; margin-bottom:.25rem; }
+  .ppe-item strong { display:block; font-size:.78rem; color:var(--forest); }
+  .ppe-item small { display:block; font-size:.68rem; color:var(--mid); line-height:1.4; margin-top:.15rem; }
+  .emergency { background:var(--forest); color:#fff; border-radius:18px; padding:1.5rem; }
+  .emergency h3 { font-family:'Fraunces',serif; font-size:1.2rem; color:var(--sage); margin-bottom:1rem; }
+  .emergency details { border-bottom:1px solid rgba(255,255,255,.1); padding:.7rem 0; }
+  .emergency details:last-of-type { border-bottom:none; }
+  .emergency summary { cursor:pointer; font-weight:600; font-size:.85rem; color:#fff; }
+  .emergency details p { font-size:.78rem; color:rgba(255,255,255,.65); line-height:1.6; margin-top:.5rem; }
+  .disclaimer { font-size:.72rem; color:var(--mid); line-height:1.6; margin-top:1.25rem; padding:1rem; border-left:3px solid var(--amber); background:#fff; border-radius:0 8px 8px 0; }
+  .warn-head { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin-bottom:.75rem; }
+  .warn-head h4 { margin-bottom:0; }
+  .foot-disclaimer { max-width:720px; margin:.9rem auto 0; font-size:.72rem; line-height:1.6; color:rgba(255,255,255,.35); }
+
+  /* IMPRESIÓN */
+  #printRecipeArea { display:none; }
+  body.print-recipe > *:not(#printRecipeArea) { display:none !important; }
+  body.print-recipe #printRecipeArea { display:block !important; padding:24px; font-family:'Instrument Sans',sans-serif; color:#000; }
+  @media print {
+    @page { margin:18mm; }
+    body { background:#fff; color:#000; }
+    #printRecipeArea h1 { font-family:'Fraunces',serif; font-size:28px; margin-bottom:4px; }
+    #printRecipeArea .print-meta { color:#444; font-size:12px; margin-bottom:18px; }
+    #printRecipeArea h2 { font-size:16px; margin:18px 0 8px; border-bottom:1px solid #ccc; padding-bottom:4px; }
+    #printRecipeArea ul, #printRecipeArea ol { margin:0 0 0 18px; }
+    #printRecipeArea li { font-size:13px; line-height:1.6; }
+    #printRecipeArea .print-note { margin-top:18px; padding:10px; border:1px solid #bbb; font-size:12px; }
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:980px) {
+    #hero { min-height:auto; padding:7rem 1.5rem 4rem; }
+    .hero-shell { grid-template-columns:1fr; gap:2.5rem; }
+    .hero-copy { max-width:760px; min-width:0; }
+    .hero-panel { max-width:100%; min-width:0; }
+    .hero-bottom { margin-top:2.5rem; }
+    .how-head { grid-template-columns:1fr; gap:1rem; align-items:start; }
+    .how-grid { grid-template-columns:1fr; }
+  }
+
+  @media(max-width:900px) {
+    .nav-links { display:none; flex-direction:column; position:fixed; inset:62px 0 auto; background:rgba(14,32,20,.98); padding:1rem 1.5rem 1.5rem; gap:.2rem; max-height:calc(100dvh - 62px); overflow-y:auto; }
+    .nav-links.open { display:flex; }
+    .nav-links a { font-size:.95rem; padding:.7rem 1rem; border-radius:10px; display:block; }
+    .burger { display:flex; }
+    .two-col { grid-template-columns:1fr; gap:2rem; }
+    .calc-grid { grid-template-columns:1fr; }
+    .tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; }
+    .tab-btn { width:100%; white-space:normal; padding:.55rem .5rem; }
+    .risk-grid { grid-template-columns:repeat(2,1fr); }
+    .safety-grid { grid-template-columns:1fr; }
+  }
+
+  @media(max-width:720px) {
+    section { padding:4rem 1.25rem; }
+    #hero { padding:6.5rem 1.25rem 3.5rem; }
+    .hero-h1 { font-size:clamp(2.6rem,10vw,3.9rem); }
+    .hero-ctas { flex-direction:column; align-items:stretch; }
+    .hero-btn { width:100%; }
+    .hero-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; }
+    .hero-facts li { padding:0; margin:0; border-right:0; }
+    .hero-facts span { letter-spacing:.8px; }
+    .hero-bottom { flex-direction:column; align-items:flex-start; gap:1rem; }
+    #como-funciona { padding:3.5rem 1.25rem; }
+    .hero-panel { padding:1.25rem; border-radius:22px; }
+    .stats-row { gap:.75rem; }
+    .calc-card { padding:1.25rem; border-radius:20px; }
+    .calc-head { flex-direction:column; gap:.75rem; }
+    .calc-base-badge { align-self:flex-start; }
+    .app-grid { grid-template-columns:1fr; }
+    .app-results { grid-template-columns:1fr; }
+    .caldo-app-grid { grid-template-columns:1fr; }
+    .steps-progress-text { flex-direction:column; gap:.2rem; }
+  }
+
+  @media(max-width:600px) {
+    .ingredient-grid { grid-template-columns:1fr; }
+    .risk-grid { grid-template-columns:1fr; }
+    .ingredient-table { max-height:60vh; }
+    .ingredient-row { padding:.7rem .85rem; gap:.65rem; }
+    .stats-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
+    .stat-box { min-width:0; padding:1rem .35rem; }
+    .stat-num { font-size:1.75rem; }
+    .stat-lbl { font-size:.65rem; }
+  }
+
+  @media(max-width:480px) {
+    .result-summary { grid-template-columns:1fr; }
+    .calc-actions .btn { width:100%; }
+    .ppe-grid { grid-template-columns:1fr; }
+  }
+
+  @media(max-width:380px) {
+    .hero-eyebrow { font-size:.62rem; letter-spacing:1.4px; }
+    .tab-btn { font-size:.75rem; padding:.55rem .25rem; }
+    .number-field { flex-direction:column; align-items:flex-start; gap:.5rem; }
+    .number-input-wrap { width:100%; }
+    .number-input-wrap input { width:100%; }
+    .hero-facts span { font-size:.58rem; letter-spacing:.4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand" aria-label="AgroVida, ir al inicio">
+    <img src="logo-agrovida-icono.webp" alt="" class="nav-brand-icon" width="282" height="281"/>
+    <img src="logo-agrovida-texto.webp" alt="" class="nav-brand-word" width="483" height="129"/>
+  </a>
+  <ul class="nav-links" id="navlinks">
+    <li><a href="#agro">Agroecología</a></li>
+    <li><a href="#alofa">A.L.O.F.A.</a></li>
+    <li><a href="#caldo">Caldo Sulfocálcico</a></li>
+    <li><a href="#tips">Consejos</a></li>
+    <li><a href="#seguridad">Seguridad</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main id="contenido">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-shell">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">AgroVida · Guía práctica de bioinsumos</p>
+      <h1 class="hero-h1">La salud de tus cultivos empieza en <em>tu finca.</em></h1>
+      <p class="hero-sub">Aprende a preparar <strong>A.L.O.F.A.</strong> y <strong>caldo sulfocálcico</strong> con recetas claras, cantidades ajustables y protocolos de seguridad para cuidar tus cultivos, tu salud y el agua.</p>
+      <div class="hero-ctas">
+        <a href="#alofa" class="hero-btn hero-btn--primary">Explorar A.L.O.F.A. <span aria-hidden="true">→</span></a>
+        <a href="#caldo" class="hero-btn hero-btn--secondary">Ver caldo sulfocálcico</a>
+      </div>
+      <ul class="hero-facts" aria-label="Qué incluye la guía">
+        <li><strong>2</strong><span>recetas completas</span></li>
+        <li><strong>5–200 L</strong><span>calculadora A.L.O.F.A.</span></li>
+        <li><strong>7 + 12</strong><span>pasos guiados</span></li>
+      </ul>
+    </div>
+
+    <aside class="hero-panel" aria-label="Las recetas de la guía">
+      <div class="hero-panel-head">
+        <span>Elige tu preparado</span>
+        <span class="hero-panel-count">02</span>
+      </div>
+      <a class="recipe-preview" href="#alofa">
+        <span class="recipe-preview-icon" aria-hidden="true">🌱</span>
+        <span class="recipe-preview-body">
+          <span class="recipe-preview-kicker">Biofertilizante líquido</span>
+          <strong>A.L.O.F.A.</strong>
+          <span class="recipe-preview-meta">18 ingredientes · 15 días · de 5 a 200 L</span>
+        </span>
+        <span class="recipe-preview-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="recipe-preview recipe-preview--caldo" href="#caldo">
+        <span class="recipe-preview-icon" aria-hidden="true">🔥</span>
+        <span class="recipe-preview-body">
+          <span class="recipe-preview-kicker">Fungicida e insecticida natural</span>
+          <strong>Caldo sulfocálcico</strong>
+          <span class="recipe-preview-meta">de 5 a 50 L · 12 pasos · preparación de riesgo alto</span>
+        </span>
+        <span class="recipe-preview-arrow" aria-hidden="true">→</span>
+      </a>
+      <p class="hero-panel-note">Dos preparados, una misma regla: medir, proteger y aplicar con criterio. <a href="#seguridad">Revisa la seguridad antes de empezar →</a></p>
+    </aside>
+  </div>
+  <div class="hero-bottom">
+    <span>Guía educativa · El Tambo, Cauca</span>
+    <a href="#como-funciona" class="hero-scroll">Cómo usar la guía <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="container">
+    <div class="how-head reveal">
+      <div>
+        <p class="s-tag">Cómo usar esta guía</p>
+        <h2 class="s-title">Menos improvisación, <em>más criterio en el campo.</em></h2>
+      </div>
+      <p class="how-lead">Elige un preparado, ajusta las cantidades al volumen que necesitas y sigue el paso a paso con las advertencias siempre a la vista.</p>
+    </div>
+    <div class="how-grid">
+      <article class="how-step reveal">
+        <span class="how-step-num">01</span>
+        <h3>Entiende el preparado</h3>
+        <p>Qué es, para qué sirve y qué ingredientes necesita. Sin promesas mágicas ni dosis inventadas.</p>
+      </article>
+      <article class="how-step reveal">
+        <span class="how-step-num">02</span>
+        <h3>Ajusta las cantidades</h3>
+        <p>Calcula el volumen, los materiales y el agua según los litros que vas a preparar.</p>
+      </article>
+      <article class="how-step reveal">
+        <span class="how-step-num">03</span>
+        <h3>Prepara con seguridad</h3>
+        <p>Sigue los pasos, usa el equipo de protección y revisa las advertencias antes de aplicar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AGROECOLOGÍA -->
+<section id="agro">
+  <div class="container">
+    <div class="reveal">
+      <div class="s-tag">¿Por qué importa?</div>
+      <h2 class="s-title" style="color:#fff">Qué es la <em style="color:var(--sage)">Agroecología</em></h2>
+      <div class="s-line" style="background:var(--sage)"></div>
+      <p class="s-desc">La agroecología es una forma de producir alimentos que cuida el medio ambiente y la salud de las personas. En lugar de depender de químicos costosos y dañinos, aprovecha los recursos naturales y los saberes campesinos para cultivar de forma sostenible.</p>
+    </div>
+    <div class="agro-grid">
+      <div class="agro-card reveal">
+        <div class="agro-icon">🌍</div>
+        <h3>Cuida el suelo</h3>
+        <p>El suelo es un organismo vivo. La agroecología lo protege con abonos orgánicos y rotación de cultivos, manteniendo su fertilidad natural para las próximas generaciones.</p>
+      </div>
+      <div class="agro-card reveal">
+        <div class="agro-icon">💧</div>
+        <h3>Protege el agua</h3>
+        <p>Los agroquímicos se filtran en ríos y acuíferos contaminándolos. Los preparados naturales no dejan residuos tóxicos y cuidan las fuentes de agua de toda la comunidad.</p>
+      </div>
+      <div class="agro-card reveal">
+        <div class="agro-icon">🧑‍🌾</div>
+        <h3>Cuida al agricultor</h3>
+        <p>La exposición a pesticidas químicos daña el sistema nervioso y puede causar enfermedades graves. Las alternativas naturales son seguras cuando se usan con las precauciones básicas.</p>
+      </div>
+      <div class="agro-card reveal">
+        <div class="agro-icon">💰</div>
+        <h3>Reduce costos</h3>
+        <p>Los ingredientes de los bioinsumos se consiguen en la propia finca o a muy bajo precio, liberando al agricultor de la dependencia de insumos importados y costosos.</p>
+      </div>
+    </div>
+    <div class="agro-quote reveal">
+      <p>«El mejor fertilizante para cualquier cultivo es el conocimiento del agricultor que lo trabaja.»</p>
+    </div>
+  </div>
+</section>
+
+<!-- A.L.O.F.A. -->
+<section id="alofa">
+  <div class="container">
+    <div class="reveal">
+      <div class="s-tag">Abono orgánico líquido</div>
+      <h2 class="s-title">A.L.O.F.A.</h2>
+      <div class="s-line"></div>
+      <p class="s-desc"><strong>Abono Líquido Orgánico Fermentado Aeróbicamente.</strong> Biofertilizante de 20 L elaborado con botón de oro, ramio, minerales y miel de purga a partir del estudio sobre fertilización de café de la Universidad Tecnológica de Pereira y el SENA. Aporta nutrientes, activa la vida del suelo y reduce la dependencia de fertilizantes sintéticos.</p>
+      <p class="disclaimer"><strong>Fuente:</strong> C. Montes-Rojas y M. del S. Anaya-Flórez, «Efecto de la fertilización con abono orgánico (A.L.O.F.A) en plantas de café (Coffea arábica)», <em>Scientia et Technica</em> 24(2), 340–348, 2019, Universidad Tecnológica de Pereira / SENA. La receta original de 400 L está reducida proporcionalmente a 20 L.</p>
+    </div>
+
+    <div class="calc-card reveal">
+      <div class="calc-head">
+        <div>
+          <div class="calc-kicker">Calculadora de preparación</div>
+          <h3>Arma tu receta de A.L.O.F.A.</h3>
+          <p>Elige cuántos litros quieres preparar y ajustamos las cantidades de la receta base de 20 L.</p>
+        </div>
+        <div class="calc-base-badge">Receta base · 20 L</div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-controls">
+          <label class="calc-label" for="alofaVolumeRange">Volumen a preparar</label>
+          <div class="volume-display" aria-hidden="true">
+            <output id="alofaVolumeOutput" for="alofaVolumeRange alofaVolumeInput">20</output>
+            <span>litros</span>
+          </div>
+          <input class="volume-range" type="range" id="alofaVolumeRange" min="5" max="200" step="1" value="20" aria-describedby="volumeHelp"/>
+          <div class="preset-row" role="group" aria-label="Cantidades rápidas">
+            <button type="button" class="preset-btn" data-volume="5" aria-pressed="false">5 L</button>
+            <button type="button" class="preset-btn" data-volume="10" aria-pressed="false">10 L</button>
+            <button type="button" class="preset-btn is-active" data-volume="20" aria-pressed="true">20 L</button>
+            <button type="button" class="preset-btn" data-volume="50" aria-pressed="false">50 L</button>
+            <button type="button" class="preset-btn" data-volume="100" aria-pressed="false">100 L</button>
+          </div>
+          <div class="number-field">
+            <label for="alofaVolumeInput">O escribe los litros</label>
+            <div class="number-input-wrap">
+              <input type="number" id="alofaVolumeInput" min="5" max="200" step="1" value="20" inputmode="numeric"/>
+              <span>L</span>
+            </div>
+          </div>
+          <p class="calc-help" id="volumeHelp">Mínimo 5 L, máximo 200 L. Las cantidades se escalan proporcionalmente desde la receta de 20 L.</p>
+          <div class="calc-live" id="alofaStatus" aria-live="polite"></div>
+        </div>
+
+        <div class="calc-results">
+          <div class="result-summary">
+            <div class="result-box">
+              <span>Recipiente mínimo</span>
+              <strong id="alofaContainer">30 L</strong>
+              <small>Deja espacio para los gases</small>
+            </div>
+            <div class="result-box">
+              <span>Volumen final</span>
+              <strong id="alofaWater">20 L</strong>
+              <small>Ajusta hasta la marca</small>
+            </div>
+            <div class="result-box" style="grid-column:1/-1">
+              <span>Agua de maceración</span>
+              <strong id="alofaMaceration">10 L</strong>
+              <small>Para macerar las plantas</small>
+            </div>
+          </div>
+
+          <p class="calc-help" style="margin:0 0 .5rem;">18 ingredientes · desplázate para ver la lista completa</p>
+          <div class="ingredient-table" role="table" aria-label="Ingredientes para preparar A.L.O.F.A.">
+            <div class="ingredient-row ingredient-head" role="row">
+              <span role="columnheader">Ingrediente</span>
+              <span role="columnheader">Cantidad</span>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">🌼</span>
+                <div><strong>Botón de oro</strong><small>Tithonia diversifolia</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="boton_oro" data-base="4000" data-unit="g">4</strong> <span data-unit-label>kg</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">🌿</span>
+                <div><strong>Ramio</strong><small>Boehmeria sp.</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="ramio" data-base="1000" data-unit="g">1</strong> <span data-unit-label>kg</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">🟤</span>
+                <div><strong>Ácidos húmicos y fúlvicos</strong><small>0,2 gal (≈ 757 mL)</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="humicos" data-base="757" data-unit="mL">757</strong> <span data-unit-label>mL</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">🔷</span>
+                <div><strong>Sulfato de cobre</strong><small>Micronutriente</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="sulfato_cobre" data-base="100" data-unit="g">100</strong> <span data-unit-label>g</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">⚗️</span>
+                <div><strong>Sulfato de zinc</strong><small>Micronutriente</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="sulfato_zinc" data-base="200" data-unit="g">200</strong> <span data-unit-label>g</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">⚗️</span>
+                <div><strong>Sulfato de magnesio</strong><small>Micronutriente</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="sulfato_magnesio" data-base="200" data-unit="g">200</strong> <span data-unit-label>g</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">⚗️</span>
+                <div><strong>Sulfato de manganeso</strong><small>Micronutriente</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="sulfato_manganeso" data-base="200" data-unit="g">200</strong> <span data-unit-label>g</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">⚗️</span>
+                <div><strong>Sulfato de potasio</strong><small>Aporte de potasio</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="sulfato_potasio" data-base="200" data-unit="g">200</strong> <span data-unit-label>g</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">⚗️</span>
+                <div><strong>Sulfato de calcio</strong><small>Aporte de calcio</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="sulfato_calcio" data-base="200" data-unit="g">200</strong> <span data-unit-label>g</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">⚗️</span>
+                <div><strong>Sulfato de hierro</strong><small>Se agrega al final</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="sulfato_hierro" data-base="100" data-unit="g">100</strong> <span data-unit-label>g</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">🧂</span>
+                <div><strong>Ácido bórico</strong><small>Disolver en agua caliente</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="acido_borico" data-base="100" data-unit="g">100</strong> <span data-unit-label>g</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">🍯</span>
+                <div><strong>Miel de purga</strong><small>Fuente de energía</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="miel" data-base="1000" data-unit="g">1</strong> <span data-unit-label>kg</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">💠</span>
+                <div><strong>Óxido de silicio (SiO₂)</strong><small>Fortalece tejidos</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="oxido_silicio" data-base="200" data-unit="g">200</strong> <span data-unit-label>g</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">🪨</span>
+                <div><strong>Fosforita del Huila</strong><small>Fuente de fósforo</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="fosforita" data-base="1000" data-unit="g">1</strong> <span data-unit-label>kg</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">🦠</span>
+                <div><strong>Levadura seca</strong><small>Activa la fermentación</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="levadura" data-base="50" data-unit="g">50</strong> <span data-unit-label>g</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">💊</span>
+                <div><strong>Vitaminas</strong><small>Se incorporan diluidas</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="vitaminas" data-base="60" data-unit="g">60</strong> <span data-unit-label>g</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">🍋</span>
+                <div><strong>Ácido ascórbico</strong><small>Se incorpora diluido</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="acido_ascorbico" data-base="5" data-unit="g">5</strong> <span data-unit-label>g</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">🍋</span>
+                <div><strong>Ácido cítrico</strong><small>Se incorpora diluido</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-ingredient="acido_citrico" data-base="5" data-unit="g">5</strong> <span data-unit-label>g</span></div>
+            </div>
+          </div>
+
+          <div class="calc-actions">
+            <button type="button" class="btn btn-primary" id="copyRecipeBtn">Copiar receta</button>
+            <button type="button" class="btn btn-secondary" id="printRecipeBtn">Imprimir receta</button>
+          </div>
+          <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col alofa-detail">
+      <!-- Izquierda: tabs de preparación -->
+      <div class="reveal">
+        <div class="tabs-wrapper">
+          <div class="tabs" role="tablist" aria-label="Información de A.L.O.F.A.">
+            <button class="tab-btn active" id="tab-a-ing" data-tab="a-ing" role="tab" aria-selected="true" aria-controls="a-ing">🧺 Ingredientes</button>
+            <button class="tab-btn" id="tab-a-pasos" data-tab="a-pasos" role="tab" aria-selected="false" aria-controls="a-pasos" tabindex="-1">📋 Preparación</button>
+            <button class="tab-btn" id="tab-a-uso" data-tab="a-uso" role="tab" aria-selected="false" aria-controls="a-uso" tabindex="-1">🌱 Cómo usarlo</button>
+          </div>
+        </div>
+
+        <!-- Ingredientes -->
+        <div id="a-ing" class="tab-panel active" role="tabpanel" aria-labelledby="tab-a-ing" tabindex="0">
+          <p class="tab-intro">Las plantas se consiguen en la finca; los minerales, en agropecuarias. Es clave pesar y medir bien, mantener la higiene y usar agua potable. Cantidades de la receta de 20 L.</p>
+          <div class="ingredient-grid">
+            <article class="ingredient-card"><span aria-hidden="true">🌼</span><h4>Botón de oro</h4><p>4 kg de <em>Tithonia diversifolia</em>. Aporta nitrógeno, biomasa y compuestos que alimentan la fermentación.</p></article>
+            <article class="ingredient-card"><span aria-hidden="true">🌿</span><h4>Ramio</h4><p>1 kg de <em>Boehmeria</em> sp. Aporta fibra y nutrientes; se macera junto al botón de oro.</p></article>
+            <article class="ingredient-card"><span aria-hidden="true">🟤</span><h4>Ácidos húmicos y fúlvicos</h4><p>0,2 gal (≈ 757 mL). Mejoran la estructura del suelo y ayudan a disponer los nutrientes.</p></article>
+            <article class="ingredient-card"><span aria-hidden="true">⚗️</span><h4>Sulfatos minerales</h4><p>Cobre (100 g), zinc, magnesio, manganeso, potasio y calcio (200 g cada uno) y hierro (100 g). El sulfato de hierro se agrega al final.</p></article>
+            <article class="ingredient-card"><span aria-hidden="true">🧂</span><h4>Ácido bórico</h4><p>100 g. Se disuelve en agua caliente (70–80 °C) antes de incorporarlo.</p></article>
+            <article class="ingredient-card"><span aria-hidden="true">🍯</span><h4>Miel de purga</h4><p>1 kg. Fuente de energía para los microorganismos; 5 g adicionales activan la levadura.</p></article>
+            <article class="ingredient-card"><span aria-hidden="true">💠</span><h4>Óxido de silicio (SiO₂)</h4><p>200 g. Aporta silicio, que fortalece los tejidos de la planta.</p></article>
+            <article class="ingredient-card"><span aria-hidden="true">🪨</span><h4>Fosforita del Huila</h4><p>1 kg. Fuente de fósforo de liberación lenta.</p></article>
+            <article class="ingredient-card"><span aria-hidden="true">🦠</span><h4>Levadura seca</h4><p>50 g. Se activa en agua a 40 °C con 5 g de miel antes de agregarla a la mezcla.</p></article>
+            <article class="ingredient-card"><span aria-hidden="true">💊</span><h4>Vitaminas</h4><p>60 g. Se incorporan diluidas en agua durante la preparación.</p></article>
+            <article class="ingredient-card"><span aria-hidden="true">🍋</span><h4>Ácidos ascórbico y cítrico</h4><p>5 g de cada uno. Se diluyen en agua y se incorporan durante la preparación.</p></article>
+            <article class="ingredient-card"><span aria-hidden="true">💧</span><h4>Agua potable</h4><p>10 L para macerar las plantas y 500 mL por cada dilución del procedimiento. Completa el volumen final a 20 L.</p></article>
+          </div>
+        </div>
+
+        <!-- Pasos -->
+        <div id="a-pasos" class="tab-panel" role="tabpanel" aria-labelledby="tab-a-pasos" tabindex="0">
+          <p class="tab-intro">Pasos adaptados de la receta de 400 L del artículo, reducidos proporcionalmente a 20 L. Marca cada paso al terminarlo.</p>
+          <div class="steps-progress">
+            <div class="steps-progress-text">
+              <strong id="stepsProgressLabel">0 de 7 pasos completados</strong>
+              <span>Marca cada paso al terminarlo.</span>
+            </div>
+            <progress id="stepsProgress" value="0" max="7">0 de 7</progress>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--fern)">1</div><div class="step-line"></div></div>
+              <div class="step-body">
+                <h4>Prepara el recipiente y macera las plantas</h4>
+                <p>Usa un recipiente limpio de al menos <strong data-step="container">30 L</strong>, libre de residuos de agroquímicos. Macera <strong data-step="boton_oro">4 kg</strong> de botón de oro y <strong data-step="ramio">1 kg</strong> de ramio en <strong data-step="maceration">10 L</strong> de agua potable.</p>
+                <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 1 como completado"/> <span>Paso completado</span></label>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--fern)">2</div><div class="step-line"></div></div>
+              <div class="step-body">
+                <h4>Diluye los ácidos y el sulfato de cobre</h4>
+                <p>En 500 mL de agua, diluye el ácido ascórbico (<strong data-step="acido_ascorbico">5 g</strong>) y el ácido cítrico (<strong data-step="acido_citrico">5 g</strong>) junto con el sulfato de cobre (<strong data-step="sulfato_cobre">100 g</strong>); agrega a la mezcla vegetal y revuelve suavemente.</p>
+                <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 2 como completado"/> <span>Paso completado</span></label>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--fern)">3</div><div class="step-line"></div></div>
+              <div class="step-body">
+                <h4>Agrega los sulfatos (el hierro va al final)</h4>
+                <p>Diluye por separado los sulfatos de zinc (<strong data-step="sulfato_zinc">200 g</strong>), magnesio (<strong data-step="sulfato_magnesio">200 g</strong>), manganeso (<strong data-step="sulfato_manganeso">200 g</strong>), potasio (<strong data-step="sulfato_potasio">200 g</strong>) y calcio (<strong data-step="sulfato_calcio">200 g</strong>), cada uno en 500 mL de agua con los ácidos, y agrégalos a la mezcla. El sulfato de hierro se reserva para el final.</p>
+                <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 3 como completado"/> <span>Paso completado</span></label>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--fern)">4</div><div class="step-line"></div></div>
+              <div class="step-body">
+                <h4>Disuelve el ácido bórico</h4>
+                <p>Diluye el ácido bórico (<strong data-step="acido_borico">100 g</strong>) en 500 mL de agua caliente (70–80 °C) y agrégalo a la mezcla.</p>
+                <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 4 como completado"/> <span>Paso completado</span></label>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--fern)">5</div><div class="step-line"></div></div>
+              <div class="step-body">
+                <h4>Miel, vitaminas y levadura</h4>
+                <p>Diluye la miel de purga (<strong data-step="miel">1 kg</strong>) y las vitaminas (<strong data-step="vitaminas">60 g</strong>), cada una en 500 mL de agua, y agrégalas. Activa la levadura (<strong data-step="levadura">50 g</strong>) en 500 mL de agua a 40 °C con 5 g de miel; deja reposar 10 minutos y agrégala a la mezcla.</p>
+                <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 5 como completado"/> <span>Paso completado</span></label>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--fern)">6</div><div class="step-line"></div></div>
+              <div class="step-body">
+                <h4>Completa los minerales y mide el pH</h4>
+                <p>Agrega los ácidos húmicos y fúlvicos (<strong data-step="humicos">757 mL</strong>) y la fosforita del Huila (<strong data-step="fosforita">1 kg</strong>); suma el sulfato de hierro reservado (<strong data-step="sulfato_hierro">100 g</strong>) y, por último, el óxido de silicio (<strong data-step="oxido_silicio">200 g</strong>) diluido en 500 mL de agua. Mezcla 15 minutos y mide el pH.</p>
+                <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 6 como completado"/> <span>Paso completado</span></label>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--fern)">7</div></div>
+              <div class="step-body">
+                <h4>Fermenta, filtra y ajusta el volumen</h4>
+                <p>Tapa el recipiente y deja fermentar aeróbicamente durante 15 días. Retira el material vegetal con cernidor plástico y filtro, y ajusta el volumen final a <strong data-step="water">20 L</strong>. El pH final reportado es 5,7.</p>
+                <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 7 como completado"/> <span>Paso completado</span></label>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost" id="resetStepsBtn">Reiniciar progreso</button>
+        </div>
+
+        <!-- Uso -->
+        <div id="a-uso" class="tab-panel" role="tabpanel" aria-labelledby="tab-a-uso" tabindex="0">
+          <div class="app-calculator">
+            <h3>Calculadora de dilución</h3>
+            <p>Escribe cuánta mezcla vas a preparar y elige el porcentaje evaluado en el estudio: calculamos cuánto A.L.O.F.A. y cuánta agua necesitas para completar el volumen total.</p>
+            <div class="app-grid">
+              <div>
+                <label for="appWater">Litros de mezcla</label>
+                <input type="number" id="appWater" min="1" max="500" step="1" value="20" inputmode="numeric"/>
+              </div>
+              <fieldset class="app-type">
+                <legend>Dilución de A.L.O.F.A.</legend>
+                <label><input type="radio" name="appPercent" value="2"/> 2 % <span>20 mL por litro</span></label>
+                <label><input type="radio" name="appPercent" value="4" checked/> 4 % <span>40 mL por litro · mejor resultado</span></label>
+                <label><input type="radio" name="appPercent" value="8"/> 8 % <span>80 mL por litro</span></label>
+                <label><input type="radio" name="appPercent" value="10"/> 10 % <span>100 mL por litro</span></label>
+              </fieldset>
+            </div>
+            <div class="app-results" aria-live="polite">
+              <div><span>A.L.O.F.A.</span><strong id="appAlofa">800 mL</strong></div>
+              <div><span>Agua</span><strong id="appWaterOut">19,2 L</strong></div>
+              <div><span>Mezcla total</span><strong id="appTotal">20 L</strong></div>
+            </div>
+            <p class="app-note">No mezcles A.L.O.F.A. con caldo sulfocálcico. Aplícalos con al menos 5 días de diferencia.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--moss)">🌱</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Dosis evaluadas en café</h4><p><strong>2 %</strong> a los 15 días del trasplante · <strong>4 %</strong> en floración (mejor resultado: superó al testigo en 44,6 %) · <strong>8 %</strong> después de floración · <strong>10 %</strong> después de cosecha. Aplicaciones mensuales o cada dos meses. Son dosis del estudio, no universales: valídalas con un técnico agrícola.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--moss)">⏰</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Mejor hora de aplicación</h4><p>Aplica en la mañana temprano o al atardecer. El sol intenso puede quemar las hojas con el producto húmedo.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--moss)">📓</div></div>
+              <div class="step-body"><h4>Registra y ajusta</h4><p>Anota fecha, dosis, cultivo y respuesta de las plantas. Ajusta las dosis solo con acompañamiento técnico y observa tus plantas antes de repetir la aplicación.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Derecha: beneficios -->
+      <div class="reveal">
+        <div class="info-panel">
+          <h3>✅ Beneficios y análisis</h3>
+          <div class="benefit-row"><div class="dot"></div><span>Aporta nitrógeno orgánico (1,2 g/L), fósforo soluble (0,16 g/L) y potasio soluble (13,9 g/L) según el análisis del artículo</span></div>
+          <div class="benefit-row"><div class="dot"></div><span>Suma calcio (0,76 g/L), magnesio (2,95 g/L) y azufre (12,8 g/L)</span></div>
+          <div class="benefit-row"><div class="dot"></div><span>Reporta hierro (1,8 g/L), manganeso (3443 ppm), cobre (296 ppm), zinc (5165 ppm), boro (3302 ppm) y sodio (2,99 g/L)</span></div>
+          <div class="benefit-row"><div class="dot"></div><span>Aporta carbono orgánico oxidable (13,7 g/L) y activa los microorganismos del suelo</span></div>
+          <div class="benefit-row"><div class="dot"></div><span>Mejora la estructura del suelo y su capacidad para retener agua</span></div>
+          <div class="benefit-row"><div class="dot"></div><span>Cumple con la NTC 5167 según el análisis reportado en el estudio</span></div>
+          <div class="benefit-row"><div class="dot"></div><span>En el ensayo con café, la dosis del 4 % superó al testigo en 44,6 %</span></div>
+          <div class="benefit-row"><div class="dot"></div><span>Reduce costos: el botón de oro y el ramio se consiguen en la finca</span></div>
+          <div class="benefit-row"><div class="dot"></div><span>Disminuye la dependencia de insumos externos</span></div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box"><div class="stat-num">15</div><div class="stat-lbl">días de<br>fermentación</div></div>
+          <div class="stat-box"><div class="stat-num">5,7</div><div class="stat-lbl">pH final<br>reportado</div></div>
+          <div class="stat-box"><div class="stat-num">4 %</div><div class="stat-lbl">mejor dosis<br>en café</div></div>
+        </div>
+        <div class="safety-mini">
+          <div class="safety-mini-head">
+            <span class="risk-badge risk-medium">Riesgo moderado</span>
+            <h3>Seguridad primero</h3>
+          </div>
+          <p>Los ácidos y los sulfatos se manipulan en polvo o concentrados; la fermentación aeróbica produce gases y el material vegetal puede contener microorganismos. Trabaja con higiene y ventilación.</p>
+          <ul class="check-list">
+            <li>Usa guantes y gafas; mascarilla al pesar ácidos y sulfatos en polvo.</li>
+            <li>Diluye el ácido bórico en agua caliente con cuidado y evita los vapores.</li>
+            <li>No selles el recipiente herméticamente: la fermentación es aeróbica.</li>
+            <li>Lávate las manos y limpia los utensilios al terminar.</li>
+          </ul>
+          <a href="#seguridad" class="text-link">Ver todas las medidas de seguridad →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALDO SULFOCÁLICO -->
+<section id="caldo">
+  <div class="container">
+    <div class="reveal">
+      <div class="s-tag">Fungicida e insecticida natural</div>
+      <h2 class="s-title" style="color:#fff">Caldo <em style="color:var(--amber-lt)">Sulfocálcico</em></h2>
+      <div class="s-line"></div>
+      <p class="s-desc">Preparado a base de <strong style="color:rgba(255,255,255,.9)">azufre agrícola, cal apagada y agua</strong> para el manejo de hongos, insectos y ácaros. La calculadora parte de una <strong style="color:rgba(255,255,255,.9)">receta base de 5 L</strong>, obtenida por reducción proporcional de la receta de 50 L de ASOHOFRUCOL. Es una alternativa de bajo costo, pero exige una preparación cuidadosa y protección especial.</p>
+    </div>
+
+    <div class="calc-card calc-card--caldo reveal">
+      <div class="calc-head">
+        <div>
+          <div class="calc-kicker">Calculadora de preparación</div>
+          <h3>Arma tu lote de caldo sulfocálcico</h3>
+          <p>Elige los litros y ajustamos el azufre, la cal, el agua y el aceite desde la receta base de 5 L.</p>
+        </div>
+        <div class="calc-base-badge">Receta base · 5 L</div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-controls">
+          <label class="calc-label" for="caldoVolumeRange">Volumen a preparar</label>
+          <div class="volume-display" aria-hidden="true">
+            <output id="caldoVolumeOutput" for="caldoVolumeRange caldoVolumeInput">5</output>
+            <span>litros</span>
+          </div>
+          <input class="volume-range" type="range" id="caldoVolumeRange" min="5" max="50" step="1" value="5" aria-describedby="caldoVolumeHelp"/>
+          <div class="preset-row" role="group" aria-label="Cantidades rápidas de caldo">
+            <button type="button" class="caldo-preset is-active" data-caldo-volume="5" aria-pressed="true">5 L</button>
+            <button type="button" class="caldo-preset" data-caldo-volume="10" aria-pressed="false">10 L</button>
+            <button type="button" class="caldo-preset" data-caldo-volume="20" aria-pressed="false">20 L</button>
+            <button type="button" class="caldo-preset" data-caldo-volume="50" aria-pressed="false">50 L</button>
+          </div>
+          <div class="number-field">
+            <label for="caldoVolumeInput">O escribe los litros</label>
+            <div class="number-input-wrap">
+              <input type="number" id="caldoVolumeInput" min="5" max="50" step="1" value="5" inputmode="numeric"/>
+              <span>L</span>
+            </div>
+          </div>
+          <p class="calc-help" id="caldoVolumeHelp">Mínimo 5 L, máximo 50 L. La proporción se mantiene: 200 g de azufre y 100 g de cal por litro de agua.</p>
+          <div class="calc-live" id="caldoStatus" aria-live="polite"></div>
+        </div>
+
+        <div class="calc-results">
+          <div class="result-summary">
+            <div class="result-box">
+              <span>Recipiente mínimo</span>
+              <strong id="caldoContainer">10 L</strong>
+              <small>Deja espacio para la ebullición</small>
+            </div>
+            <div class="result-box">
+              <span>Agua</span>
+              <strong id="caldoWater">5 L</strong>
+              <small>Para calentar y cocinar</small>
+            </div>
+            <div class="result-box" style="grid-column:1/-1">
+              <span>Aceite para aplicar</span>
+              <strong id="caldoOil">25 cc</strong>
+              <small>5 cc por litro de caldo · 50 cc por envase para la pasta</small>
+            </div>
+          </div>
+
+          <div class="ingredient-table" role="table" aria-label="Ingredientes para preparar caldo sulfocálcico">
+            <div class="ingredient-row ingredient-head" role="row">
+              <span role="columnheader">Ingrediente</span>
+              <span role="columnheader">Cantidad</span>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">🟡</span>
+                <div><strong>Azufre agrícola</strong><small>Base del caldo</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-caldo-ingredient="azufre" data-base="1000" data-unit="g">1</strong> <span data-caldo-unit-label>kg</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">⚪</span>
+                <div><strong>Cal apagada</strong><small>Reacciona con el azufre</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-caldo-ingredient="cal" data-base="500" data-unit="g">500</strong> <span data-caldo-unit-label>g</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">💧</span>
+                <div><strong>Agua</strong><small>Medio de cocción</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-caldo-ingredient="agua" data-base="5" data-unit="L">5</strong> <span data-caldo-unit-label>L</span></div>
+            </div>
+            <div class="ingredient-row" role="row">
+              <div class="ingredient-name" role="cell">
+                <span class="ingredient-emoji" aria-hidden="true">🛢️</span>
+                <div><strong>Aceite de cocina</strong><small>Adherencia al aplicar</small></div>
+              </div>
+              <div class="ingredient-amount" role="cell"><strong data-caldo-ingredient="aceite" data-base="25" data-unit="cc">25</strong> <span data-caldo-unit-label>cc</span></div>
+            </div>
+          </div>
+
+          <div class="calc-actions">
+            <button type="button" class="btn btn-primary" id="caldoCopyBtn">Copiar receta</button>
+            <button type="button" class="btn btn-secondary" id="caldoPrintBtn">Imprimir receta</button>
+          </div>
+          <div class="copy-feedback" id="caldoCopyFeedback" role="status" aria-live="polite"></div>
+          <p class="calc-help" style="margin-top:.75rem;">Receta original de 50 L de ASOHOFRUCOL. Los 5 L son una reducción proporcional; el aceite se agrega a la porción que vas a aplicar.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- Izquierda: qué controla + ventajas -->
+      <div class="reveal">
+        <div class="info-panel">
+          <h3>🦠 ¿Qué controla?</h3>
+          <div class="benefit-row"><div class="dot" style="background:var(--sulfur)"></div><span><strong>Hongos:</strong> mildiu, botrytis, antracnosis y roya.</span></div>
+          <div class="benefit-row"><div class="dot" style="background:var(--sulfur)"></div><span><strong>Insectos:</strong> pulgones, cochinillas, trips y escamas.</span></div>
+          <div class="benefit-row"><div class="dot" style="background:var(--sulfur)"></div><span><strong>Ácaros:</strong> araña roja y otros ácaros fitófagos.</span></div>
+        </div>
+        <div class="info-panel" style="margin-top:1.25rem;">
+          <h3>✅ Ventajas</h3>
+          <div class="benefit-row"><div class="dot" style="background:var(--sage)"></div><span>Ingredientes accesibles y de bajo costo: azufre agrícola, cal apagada y agua.</span></div>
+          <div class="benefit-row"><div class="dot" style="background:var(--sage)"></div><span>Alternativa para el manejo integrado de plagas en follaje, troncos y ramas.</span></div>
+          <div class="benefit-row"><div class="dot" style="background:var(--sage)"></div><span>Aporta calcio y azufre a la planta.</span></div>
+          <div class="benefit-row"><div class="dot" style="background:var(--sage)"></div><span>Mencionado en la guía para tomate, papaya, pimentón, mango y coco.</span></div>
+          <div class="benefit-row"><div class="dot" style="background:var(--sage)"></div><span>Puede reducir la dependencia de plaguicidas sintéticos.</span></div>
+        </div>
+      </div>
+
+      <!-- Derecha: tabs + precauciones -->
+      <div class="reveal">
+        <div class="tabs-wrapper">
+          <div class="tabs" role="tablist" aria-label="Información del caldo sulfocálcico">
+            <button class="tab-btn active" id="tab-c-ing" data-tab="c-ing" role="tab" aria-selected="true" aria-controls="c-ing">⚗️ Ingredientes</button>
+            <button class="tab-btn" id="tab-c-pasos" data-tab="c-pasos" role="tab" aria-selected="false" aria-controls="c-pasos" tabindex="-1">🔥 Preparación</button>
+            <button class="tab-btn" id="tab-c-uso" data-tab="c-uso" role="tab" aria-selected="false" aria-controls="c-uso" tabindex="-1">💦 Cómo usarlo</button>
+          </div>
+        </div>
+
+        <!-- Ingredientes caldo -->
+        <div id="c-ing" class="tab-panel active" role="tabpanel" aria-labelledby="tab-c-ing" tabindex="0">
+          <p class="tab-intro" style="color:rgba(255,255,255,.55);">Fuente: «Caldo sulfocálcico: guía práctica a la mano», ASOHOFRUCOL. La receta original es de 50 L; la calculadora usa una base de 5 L obtenida por reducción proporcional.</p>
+          <div class="ingredient-list">
+            <div class="chip">🟡 Azufre agrícola</div>
+            <div class="chip">⚪ Cal apagada</div>
+            <div class="chip">💧 Agua</div>
+            <div class="chip">🛢️ Aceite de cocina</div>
+          </div>
+          <div class="info-panel">
+            <h3>⚖️ Proporción y función</h3>
+            <div class="benefit-row"><div class="dot" style="background:var(--sulfur)"></div><span><strong>Azufre agrícola:</strong> 200 g por litro de agua. Es la base del preparado para hongos, insectos y ácaros.</span></div>
+            <div class="benefit-row"><div class="dot" style="background:var(--sulfur)"></div><span><strong>Cal apagada:</strong> 100 g por litro de agua. Reacciona con el azufre y aporta calcio.</span></div>
+            <div class="benefit-row"><div class="dot" style="background:var(--sulfur)"></div><span><strong>Agua:</strong> 1 litro por litro de caldo. Es el medio de cocción y dilución.</span></div>
+            <div class="benefit-row"><div class="dot" style="background:var(--sulfur)"></div><span><strong>Aceite de cocina:</strong> 5 cc por litro para mejorar la adherencia; 50 cc por envase para conservar la pasta.</span></div>
+            <div class="benefit-row" style="background:rgba(212,184,64,.1);border-radius:8px;padding:.7rem;border:none;margin-top:.5rem;">
+              <div class="dot" style="background:var(--amber)"></div>
+              <span style="color:rgba(255,255,255,.8)"><strong style="color:var(--amber-lt)">Ratio:</strong> 2 kg de azufre por 1 kg de cal apagada · 200 g de azufre y 100 g de cal por litro de agua</span>
+            </div>
+          </div>
+          <p class="warn-note" style="margin-top:1rem;">💡 El líquido rojizo es el <em>caldo madre</em> y se diluye antes de aplicar. La pasta del fondo se guarda como pasta sulfocálcica para proteger cortes de poda. No lo uses si el color, el olor o el aspecto difieren de lo descrito en la guía.</p>
+        </div>
+
+        <!-- Pasos caldo -->
+        <div id="c-pasos" class="tab-panel" role="tabpanel" aria-labelledby="tab-c-pasos" tabindex="0">
+          <p class="tab-intro" style="color:rgba(255,255,255,.55);">Pasos de la guía de ASOHOFRUCOL para un lote de <strong style="color:var(--sage)" data-caldo-step="lote">5 L</strong>. Cocina siempre al aire libre y con la protección completa.</p>
+          <div class="info-panel" style="margin:0 0 1.5rem;">
+            <h3>🧰 Materiales</h3>
+            <div class="ingredient-list" style="margin-bottom:0;">
+              <div class="chip">🍲 Recipiente metálico resistente al fuego</div>
+              <div class="chip">🪵 Palo de madera</div>
+              <div class="chip">🔪 Machete o implemento metálico</div>
+              <div class="chip">🪣 Recipiente con tapa</div>
+              <div class="chip">⚖️ Balanza</div>
+              <div class="chip">🌑 Recipientes plásticos oscuros con tapa</div>
+              <div class="chip">🧤 Guantes de carnaza de manga larga</div>
+              <div class="chip">🥽 Careta facial y gafas de seguridad</div>
+              <div class="chip">😷 Tapabocas</div>
+              <div class="chip">🥼 Delantal</div>
+              <div class="chip">🥾 Botas</div>
+              <div class="chip">🚿 Agua abundante para enjuague</div>
+              <div class="chip">🧯 Extintor adecuado</div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--amber)">1</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Prepara el lugar</h4><p>Trabaja en un lugar apartado de la casa, preferiblemente al aire libre, lejos de niños, animales, alimentos, fuentes de agua y materiales inflamables.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--amber)">2</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Protégete</h4><p>Usa guantes de carnaza de manga larga, careta facial, gafas de seguridad, tapabocas, delantal y botas. Ten a mano agua abundante para enjuagar y un extintor adecuado.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--amber)">3</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Calienta el agua</h4><p>Coloca <strong style="color:var(--sage)" data-caldo-step="agua">5 L</strong> de agua en un recipiente metálico resistente al fuego y llévala a ebullición.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--amber)">4</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Mezcla en seco</h4><p>En otro recipiente, mezcla en seco <strong style="color:var(--sage)" data-caldo-step="azufre">1 kg</strong> de azufre agrícola con <strong style="color:var(--sage)" data-caldo-step="cal">500 g</strong> de cal apagada. No agregues agua a esta mezcla.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--amber)">5</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Incorpora la mezcla seca</h4><p>Agrega la mezcla poco a poco al agua hirviendo, sin dejar de revolver.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--amber)">6</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Revuelve sin parar</h4><p>Usa un palo de madera y mantén la agitación constante para evitar grumos.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--amber)">7</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Cocina 40 minutos</h4><p>Mantén la cocción y la agitación continua durante aproximadamente <strong style="color:var(--sage)">40 minutos</strong>, a fuego controlado.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--amber)">8</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Verifica el punto</h4><p>Estará listo cuando cambie de tono amarillento a <strong style="color:var(--sage)">color ladrillo o vino tinto</strong>, despida fuerte aroma a azufre y tenga <strong style="color:var(--sage)">pH alcalino mayor a 12</strong>.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--amber)">9</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Enfría por completo</h4><p>Retíralo del fuego y déjalo enfriar a temperatura ambiente antes de manipularlo o empacarlo.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--amber)">10</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Empaca y mejora la adherencia</h4><p>Envasa el líquido en recipientes plásticos oscuros con tapa. Agrega <strong style="color:var(--sage)" data-caldo-step="aceite">25 cc</strong> de aceite de cocina al lote de <strong style="color:var(--sage)" data-caldo-step="lote">5 L</strong> de caldo que vas a aplicar.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--amber)">11</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Aprovecha la pasta</h4><p>Guarda la pasta del fondo como pasta sulfocálcica para proteger cortes de poda; si la envasas, agrega <strong style="color:var(--sage)">50 cc de aceite de cocina por envase</strong>.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--amber)">12</div></div>
+              <div class="step-body"><h4>Etiqueta y almacena</h4><p>Marca cada envase: «Caldo sulfocálcico — uso agrícola — no consumir», con fecha de elaboración, volumen, ingredientes y nombre del responsable. Guárdalos cerrados e identificados, protegidos del sol, la lluvia, los niños y los animales.</p></div>
+            </div>
+          </div>
+          <p class="warn-note">Nunca pruebes la mezcla con las manos ni inhales los vapores. Si no tienes experiencia, prepara el caldo con acompañamiento técnico.</p>
+        </div>
+
+        <!-- Uso caldo -->
+        <div id="c-uso" class="tab-panel" role="tabpanel" aria-labelledby="tab-c-uso" tabindex="0">
+          <div class="app-calculator">
+            <h3>Calcula tu mezcla de aplicación</h3>
+            <p>Dosis documentada: 800 cc por bomba de 20 L, equivalente a 40 cc por litro de agua (4 %).</p>
+            <div class="caldo-app-grid">
+              <div class="caldo-app-field">
+                <label for="caldoAppWater">Litros de agua en la bomba</label>
+                <input type="number" id="caldoAppWater" min="1" max="500" step="1" value="20" inputmode="numeric"/>
+                <p class="calc-help" style="margin-top:.5rem;">Mínimo 1 L, máximo 500 L.</p>
+              </div>
+              <div class="app-results">
+                <div><span>Caldo</span><strong id="caldoAppDose">800 cc</strong></div>
+                <div><span>Agua</span><strong id="caldoAppWaterOut">19,2 L</strong></div>
+                <div><span>Mezcla total</span><strong id="caldoAppTotal">20 L</strong></div>
+              </div>
+            </div>
+            <p class="app-note">Con <strong id="caldoAppBatch">5 L</strong> de caldo salen aproximadamente <strong id="caldoAppPumps">6,25</strong> bombas de <strong id="caldoAppPumpLabel">20 L</strong>. Máximo recomendado: 3 aplicaciones por ciclo.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--moss)">💧</div><div class="step-line"></div></div>
+              <div class="step-body">
+                <h4>Dilución antes de aplicar</h4>
+                <p><strong style="color:var(--sage)">Dosis documentada:</strong> 800 cc por bomba de 20 L, equivalente a 40 cc por litro de agua.<br><em style="color:rgba(255,255,255,.4)">Nunca apliques el caldo puro sin diluir.</em></p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--moss)">🌿</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Qué cultivos y cómo</h4><p>Se aplica sobre <strong style="color:var(--sage)">follaje, troncos y ramas</strong>. En la guía se mencionan tomate, papaya, pimentón, mango y coco, todos de forma foliar a 800 cc por bomba de 20 L. No uses boquillas metálicas y prueba primero en pocas plantas.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--moss)">🕗</div><div class="step-line"></div></div>
+              <div class="step-body"><h4>Hora y frecuencia</h4><p>Aplica cada 8 a 10 días aproximadamente, en horas frescas: evita las horas de calor intenso y las aplicaciones cerca de fuentes de agua. <strong style="color:var(--sage)">Máximo recomendado: 3 aplicaciones por ciclo productivo.</strong></p></div>
+            </div>
+            <div class="step">
+              <div class="step-left"><div class="step-num" style="background:var(--moss)">📓</div></div>
+              <div class="step-body"><h4>Registra y consulta</h4><p>Anota fecha, dosis, cultivo, clima y resultados. Ajusta la dosis solo con acompañamiento técnico y no lo uses como sustituto automático de fertilizantes o fitosanitarios registrados. Consulta a un técnico agrónomo antes de modificar la formulación, la dosis o la frecuencia.</p></div>
+            </div>
+          </div>
+          <div class="stats-row" style="margin-top:1.75rem;">
+            <div class="stat-box"><div class="stat-num" id="caldoStatVolume">5 L</div><div class="stat-lbl">lote<br>calculado</div></div>
+            <div class="stat-box"><div class="stat-num">40 min</div><div class="stat-lbl">tiempo de<br>cocción</div></div>
+            <div class="stat-box"><div class="stat-num">pH &gt; 12</div><div class="stat-lbl">punto de listo<br>(alcalino)</div></div>
+          </div>
+          <p class="warn-note">No viertas sobrantes ni aguas de lavado cerca de quebradas, ríos, drenajes o fuentes de agua. No almacenes el caldo cerca de alimentos, forrajes, fuentes de agua o inflamables.</p>
+        </div>
+
+        <div class="warn-box">
+          <div class="warn-head">
+            <span class="risk-badge risk-high risk-on-dark">Riesgo alto</span>
+            <h4>⚠ Precauciones importantes</h4>
+          </div>
+          <ul>
+            <li>No permitas la participación de niños, adolescentes, adultos mayores ni personas sin protección.</li>
+            <li>Prepara al aire libre o en un lugar apartado y ventilado, lejos de viviendas, animales, alimentos, fuentes de agua y materiales inflamables.</li>
+            <li>Usa guantes de carnaza de manga larga, careta facial, gafas de seguridad, tapabocas, delantal y botas.</li>
+            <li>El azufre puede inflamarse en contacto con llamas: mantén el fuego controlado y un extintor a la mano.</li>
+            <li>No inhales los polvos de azufre o de cal ni los vapores de la cocción.</li>
+            <li>No uses ollas, envases alimentarios ni recipientes domésticos para prepararlo.</li>
+            <li>No comas, bebas ni fumes durante la preparación.</li>
+            <li>No apliques el caldo puro (caldo madre): siempre dilúyelo antes de usar.</li>
+            <li>No uses boquillas metálicas al aplicar.</li>
+            <li>Si hay irritación ocular, tos, mareo, dificultad respiratoria o malestar fuerte, suspende, sal a un lugar ventilado y busca atención médica si persiste.</li>
+          </ul>
+          <p class="warn-note">El caldo estará listo cuando tenga pH alcalino mayor a 12. Máximo recomendado: 3 aplicaciones por ciclo productivo; consulta a un técnico antes de modificar la formulación.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGURIDAD -->
+<section id="seguridad">
+  <div class="container">
+    <div class="reveal">
+      <div class="s-tag">Uso responsable</div>
+      <h2 class="s-title">Seguridad, riesgos y <em>protecciones</em></h2>
+      <div class="s-line"></div>
+      <p class="s-desc">Preparar bioinsumos en la finca reduce la dependencia de agroquímicos, pero no elimina todos los riesgos. La seguridad depende de cómo se manipulan los materiales, se fermenta el producto y se aplica.</p>
+    </div>
+
+    <div class="risk-grid">
+      <article class="risk-card reveal">
+        <span class="risk-icon" aria-hidden="true">🩺</span>
+        <h3>Riesgos para la salud</h3>
+        <ul>
+          <li>Contacto con piel y ojos.</li>
+          <li>Inhalación de polvos, vapores o aerosoles.</li>
+          <li>Ingestión accidental.</li>
+          <li>Personas con alergias o problemas respiratorios deben evitar la exposición.</li>
+        </ul>
+      </article>
+      <article class="risk-card reveal">
+        <span class="risk-icon" aria-hidden="true">⚗️</span>
+        <h3>Riesgos químicos</h3>
+        <ul>
+          <li>El caldo sulfocálcico puede ser corrosivo y causar quemaduras (pH mayor a 12).</li>
+          <li>El calor y los vapores de la cocción pueden irritar las vías respiratorias.</li>
+          <li>El azufre en polvo puede inflamarse en contacto con llamas.</li>
+          <li>Las mezclas incompatibles pueden reaccionar.</li>
+          <li>Nunca reutilices envases de alimentos o bebidas para preparar o guardar bioinsumos.</li>
+        </ul>
+      </article>
+      <article class="risk-card reveal">
+        <span class="risk-icon" aria-hidden="true">🦠</span>
+        <h3>Riesgos biológicos</h3>
+        <ul>
+          <li>El material vegetal macerado y la fermentación pueden albergar microorganismos.</li>
+          <li>Una fermentación incompleta reduce la calidad y aumenta riesgos.</li>
+          <li>Recipientes y herramientas sucios contaminan la mezcla.</li>
+          <li>Lávate las manos antes y después de manipular.</li>
+        </ul>
+      </article>
+      <article class="risk-card reveal">
+        <span class="risk-icon" aria-hidden="true">🌍</span>
+        <h3>Riesgos ambientales</h3>
+        <ul>
+          <li>Evita derrames en fuentes de agua, alcantarillas y suelos desprotegidos.</li>
+          <li>No apliques con viento fuerte ni antes de una lluvia intensa.</li>
+          <li>Respeta las dosis y las franjas de seguridad.</li>
+          <li>Dispón los residuos según la normativa local.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="safety-grid">
+      <div class="safety-block reveal">
+        <h3>Equipo de protección</h3>
+        <div class="ppe-grid">
+          <div class="ppe-item"><span aria-hidden="true">🧤</span><strong>Guantes</strong><small>Nitrilo o caucho para el A.L.O.F.A.; carnaza de manga larga para el caldo.</small></div>
+          <div class="ppe-item"><span aria-hidden="true">🥽</span><strong>Gafas</strong><small>Protección ocular; careta facial y gafas de seguridad para el caldo.</small></div>
+          <div class="ppe-item"><span aria-hidden="true">😷</span><strong>Mascarilla</strong><small>Para polvos al pesar. Respirador con filtro si hay vapores.</small></div>
+          <div class="ppe-item"><span aria-hidden="true">🥼</span><strong>Delantal</strong><small>Ropa de trabajo o delantal impermeable.</small></div>
+          <div class="ppe-item"><span aria-hidden="true">🥾</span><strong>Botas</strong><small>Calzado cerrado y lavable.</small></div>
+          <div class="ppe-item"><span aria-hidden="true">🧴</span><strong>Agua y botiquín</strong><small>Acceso a agua limpia y elementos de primeros auxilios.</small></div>
+        </div>
+      </div>
+      <div class="safety-block reveal">
+        <h3>Recomendaciones clave</h3>
+        <ul class="check-list">
+          <li>Prepara en un lugar ventilado, con luz y lejos de niños y animales.</li>
+          <li>Hazlo con un adulto responsable y no permitas que menores manipulen los productos.</li>
+          <li>No comas, bebas ni fumes durante la preparación.</li>
+          <li>Etiqueta cada envase y guárdalo fuera del alcance de menores.</li>
+          <li>No selles herméticamente la fermentación aeróbica del A.L.O.F.A.</li>
+          <li>Prepara el caldo sulfocálcico lejos de llamas y con extintor a mano: el azufre es inflamable.</li>
+          <li>No uses ollas ni envases de uso alimentario para preparar el caldo; no apliques el caldo puro.</li>
+          <li>No mezcles A.L.O.F.A. y caldo sulfocálcico; aplica con al menos 5 días de diferencia.</li>
+          <li>Respeta las dosis, el máximo de 3 aplicaciones de caldo por ciclo y evita aplicar cerca de fuentes de agua.</li>
+          <li>Lava manos, ropa y herramientas después de usar.</li>
+          <li>Suspende el uso si aparecen síntomas y busca atención médica.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="emergency reveal">
+      <h3>¿Qué hacer en caso de…?</h3>
+      <details>
+        <summary>Contacto con ojos o piel</summary>
+        <p>Lava con abundante agua limpia durante al menos 15 minutos. Retira la ropa contaminada. No apliques remedios caseros. Busca atención médica.</p>
+      </details>
+      <details>
+        <summary>Inhalación de vapores o polvos</summary>
+        <p>Sal a tomar aire fresco. Si hay dificultad para respirar, mareo o irritación persistente, busca atención médica.</p>
+      </details>
+      <details>
+        <summary>Derrame</summary>
+        <p>Ventila la zona. Usa guantes. Absorbe con arena o aserrín, recoge y limpia. No laves hacia alcantarillas o fuentes de agua.</p>
+      </details>
+      <details>
+        <summary>Ingestión accidental</summary>
+        <p>No induzcas el vómito. Enjuaga la boca. Busca atención médica y lleva el envase o la etiqueta del producto.</p>
+      </details>
+      <details>
+        <summary>Números de emergencia</summary>
+        <p>En Colombia, llama al 123 o acude al centro de salud más cercano. Ten a mano el nombre del producto y los ingredientes utilizados.</p>
+      </details>
+    </div>
+
+    <p class="disclaimer"><strong>Importante:</strong> este contenido es educativo y no sustituye la asesoría de un técnico agrícola, las fichas de seguridad de los productos ni la normativa local. Valida las recetas, dosis y compatibilidades antes de usar los bioinsumos.</p>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="container">
+    <div class="reveal">
+      <div class="s-tag">Buenas prácticas</div>
+      <h2 class="s-title">Consejos para <em>mejores resultados</em></h2>
+      <div class="s-line"></div>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card reveal">
+        <div class="tip-icon">📋</div>
+        <h3>Planifica la preparación</h3>
+        <p>Reúne los materiales, calcula las cantidades y reserva un espacio ventilado antes de empezar. Así evitas improvisar y reduces riesgos.</p>
+      </div>
+      <div class="tip-card reveal">
+        <div class="tip-icon">🏷️</div>
+        <h3>Etiqueta y almacena</h3>
+        <p>Anota la fecha de preparación y guarda los envases cerrados, en la sombra y fuera del alcance de niños y animales.</p>
+      </div>
+      <div class="tip-card reveal">
+        <div class="tip-icon">📓</div>
+        <h3>Lleva un registro</h3>
+        <p>Anota cuándo aplicas, qué dosis usas y cómo responde el cultivo. Esto te ayudará a mejorar cada preparación y saber qué funciona mejor en tu finca.</p>
+      </div>
+      <div class="tip-card reveal">
+        <div class="tip-icon">👁️</div>
+        <h3>Observa tus plantas</h3>
+        <p>La mejor guía eres tú mismo. Si ves quemaduras después de aplicar, reduce la concentración. Cada suelo y cada cultivo responde diferente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <img src="logo-agrovida.webp" alt="AgroVida" class="foot-logo" width="483" height="423" loading="lazy" decoding="async"/>
+  <div class="foot-line"></div>
+  <p>Proyecto educativo · Corporación Maestra Vida<br>Vereda Puente Alta · El Tambo, Cauca · Colombia</p>
+  <p style="margin-top:.6rem;font-size:.75rem;">Wiliam Esteban Ruiz · Juan Esteban Martinez</p>
+  <p class="foot-disclaimer">Contenido educativo. No sustituye la asesoría de un técnico agrícola ni las fichas de seguridad. Valida las recetas y dosis antes de usarlas.</p>
+</footer>
+
+<div id="printRecipeArea" aria-hidden="true"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const nf = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 2 });
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+  /* Menú móvil */
+  const burger = document.getElementById('burger');
+  const navlinks = document.getElementById('navlinks');
+  if (burger && navlinks) {
+    const setMenu = (open) => {
+      burger.classList.toggle('open', open);
+      navlinks.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    };
+    burger.addEventListener('click', () => setMenu(!navlinks.classList.contains('open')));
+    navlinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setMenu(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900 && navlinks.classList.contains('open')) setMenu(false);
+    });
+  }
+
+  /* Pestañas accesibles */
+  document.querySelectorAll('.tabs').forEach((tabGroup) => {
+    const buttons = Array.from(tabGroup.querySelectorAll('.tab-btn'));
+    const section = tabGroup.closest('section');
+    if (!section) return;
+
+    const activate = (button) => {
+      const target = button.dataset.tab;
+      buttons.forEach((item) => {
+        const selected = item === button;
+        item.classList.toggle('active', selected);
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+      section.querySelectorAll('.tab-panel').forEach((panel) => {
+        const active = panel.id === target;
+        panel.classList.toggle('active', active);
+        panel.hidden = !active;
+      });
+    };
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => activate(button));
+      button.addEventListener('keydown', (event) => {
+        let nextIndex = null;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % buttons.length;
+        if (event.key === 'ArrowLeft') nextIndex = (index - 1 + buttons.length) % buttons.length;
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = buttons.length - 1;
+        if (nextIndex !== null) {
+          event.preventDefault();
+          buttons[nextIndex].focus();
+          activate(buttons[nextIndex]);
+        }
+      });
+    });
+
+    buttons.forEach((button) => {
+      const selected = button.classList.contains('active');
+      button.setAttribute('aria-selected', String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    });
+    section.querySelectorAll('.tab-panel').forEach((panel) => {
+      panel.hidden = !panel.classList.contains('active');
+    });
+  });
+
+  /* Navegación activa */
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const navSections = navAnchors
+    .map((anchor) => document.querySelector(anchor.getAttribute('href')))
+    .filter(Boolean);
+  const updateNav = () => {
+    const offset = window.scrollY + 130;
+    let current = null;
+    navSections.forEach((section) => {
+      if (section.offsetTop <= offset) current = section;
+    });
+    navAnchors.forEach((anchor) => {
+      const active = current && anchor.getAttribute('href') === `#${current.id}`;
+      anchor.classList.toggle('active', Boolean(active));
+      if (active) anchor.setAttribute('aria-current', 'location');
+      else anchor.removeAttribute('aria-current');
+    });
+  };
+  if (navSections.length) {
+    window.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('resize', updateNav);
+    updateNav();
+  }
+
+  /* Animación de entrada */
+  const revealElements = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealElements.forEach((element) => revealObserver.observe(element));
+    // Respaldo: si algo no alcanzó a intersectar, se muestra igualmente.
+    window.setTimeout(() => {
+      revealElements.forEach((element) => element.classList.add('in'));
+    }, 1600);
+  } else {
+    revealElements.forEach((element) => element.classList.add('in'));
+  }
+
+  /* Progreso de pasos */
+  const stepChecks = Array.from(document.querySelectorAll('[data-step-check]'));
+  const stepsProgress = document.getElementById('stepsProgress');
+  const stepsProgressLabel = document.getElementById('stepsProgressLabel');
+  const resetStepsBtn = document.getElementById('resetStepsBtn');
+  const updateSteps = () => {
+    if (!stepsProgress || !stepsProgressLabel) return;
+    const done = stepChecks.filter((checkbox) => checkbox.checked).length;
+    stepsProgress.value = done;
+    stepsProgressLabel.textContent = `${done} de ${stepChecks.length} pasos completados`;
+  };
+  stepChecks.forEach((checkbox) => checkbox.addEventListener('change', updateSteps));
+  if (resetStepsBtn) {
+    resetStepsBtn.addEventListener('click', () => {
+      stepChecks.forEach((checkbox) => { checkbox.checked = false; });
+      updateSteps();
+    });
+  }
+  updateSteps();
+
+  /* Calculadora de preparación */
+  const BASE_LITERS = 20;
+  const MIN_LITERS = 5;
+  const MAX_LITERS = 200;
+  const volumeRange = document.getElementById('alofaVolumeRange');
+  const volumeInput = document.getElementById('alofaVolumeInput');
+  const volumeOutput = document.getElementById('alofaVolumeOutput');
+  const containerOutput = document.getElementById('alofaContainer');
+  const waterOutput = document.getElementById('alofaWater');
+  const macerationOutput = document.getElementById('alofaMaceration');
+  const alofaStatus = document.getElementById('alofaStatus');
+  const presetButtons = Array.from(document.querySelectorAll('.preset-btn'));
+  const ingredientElements = Array.from(document.querySelectorAll('[data-ingredient]'));
+  const stepQuantityElements = Array.from(document.querySelectorAll('[data-step]'));
+  const copyButton = document.getElementById('copyRecipeBtn');
+  const printButton = document.getElementById('printRecipeBtn');
+  const copyFeedback = document.getElementById('copyFeedback');
+  const printArea = document.getElementById('printRecipeArea');
+  let currentLiters = 20;
+
+  const formatAmount = (value, unit) => {
+    if (unit === 'g' && value >= 1000) {
+      return { value: nf.format(value / 1000), unit: 'kg' };
+    }
+    if ((unit === 'mL' || unit === 'cc') && value >= 1000) {
+      return { value: nf.format(value / 1000), unit: 'L' };
+    }
+    return { value: nf.format(value), unit };
+  };
+
+  const getIngredientName = (element) => {
+    const row = element.closest('.ingredient-row');
+    const name = row ? row.querySelector('.ingredient-name strong') : null;
+    return name ? name.textContent.trim() : element.dataset.ingredient;
+  };
+
+  const buildRecipe = (liters) => {
+    const factor = liters / BASE_LITERS;
+    const ingredients = {};
+    ingredientElements.forEach((element) => {
+      const base = Number(element.dataset.base);
+      const unit = element.dataset.unit;
+      const amount = base * factor;
+      ingredients[element.dataset.ingredient] = {
+        name: getIngredientName(element),
+        amount,
+        unit,
+        formatted: formatAmount(amount, unit)
+      };
+    });
+    return {
+      liters,
+      container: Math.ceil((liters * 1.5) / 5) * 5,
+      macerationWater: liters / 2,
+      ingredients
+    };
+  };
+
+  const updatePrintArea = (recipe) => {
+    if (!printArea) return;
+    const rows = Object.values(recipe.ingredients)
+      .map((item) => `<li><strong>${item.name}:</strong> ${item.formatted.value} ${item.formatted.unit}</li>`)
+      .join('');
+    printArea.innerHTML = `
+      <h1>Receta de A.L.O.F.A.</h1>
+      <p class="print-meta">Para ${nf.format(recipe.liters)} litros · Recipiente mínimo: ${nf.format(recipe.container)} L · Agua de maceración: ${nf.format(recipe.macerationWater)} L · Volumen final: ${nf.format(recipe.liters)} L</p>
+      <p class="print-meta">Receta base de 20 L adaptada de Montes-Rojas y Anaya-Flórez, Scientia et Technica 24(2), 340–348, 2019 (Universidad Tecnológica de Pereira / SENA).</p>
+      <h2>Ingredientes</h2>
+      <ul>${rows}</ul>
+      <h2>Preparación</h2>
+      <ol>
+        <li>Usa un recipiente limpio de al menos ${nf.format(recipe.container)} L, libre de residuos de agroquímicos.</li>
+        <li>Macera el botón de oro y el ramio en ${nf.format(recipe.macerationWater)} L de agua potable.</li>
+        <li>Diluye los ácidos ascórbico y cítrico y el sulfato de cobre en 500 mL de agua; agrégalos a la mezcla vegetal y revuelve suavemente.</li>
+        <li>Diluye por separado los sulfatos de zinc, magnesio, manganeso, potasio y calcio, cada uno en 500 mL de agua con los ácidos; agrégalos. Reserva el sulfato de hierro para el final.</li>
+        <li>Diluye el ácido bórico en 500 mL de agua caliente (70–80 °C) y agrégalo.</li>
+        <li>Diluye la miel de purga y las vitaminas, cada una en 500 mL de agua, y agrégalas. Activa la levadura en 500 mL de agua a 40 °C con 5 g de miel, deja reposar 10 minutos y agrégala.</li>
+        <li>Agrega los ácidos húmicos y fúlvicos, la fosforita del Huila y el sulfato de hierro; por último el óxido de silicio diluido en 500 mL de agua. Mezcla 15 minutos y mide el pH.</li>
+        <li>Tapa el recipiente y deja fermentar aeróbicamente 15 días.</li>
+        <li>Retira el material vegetal con cernidor plástico y filtro; ajusta el volumen final a ${nf.format(recipe.liters)} L. pH final reportado: 5,7.</li>
+      </ol>
+      <div class="print-note"><strong>Seguridad:</strong> usa guantes y gafas; mascarilla al pesar ácidos y sulfatos en polvo; no selles herméticamente el recipiente; lávate las manos al terminar. No mezcles A.L.O.F.A. con caldo sulfocálcico: aplícalos con al menos 5 días de diferencia.</div>
+    `;
+  };
+
+  const updateRecipe = (value, announce = true) => {
+    currentLiters = clamp(Math.round(Number(value) || BASE_LITERS), MIN_LITERS, MAX_LITERS);
+    const recipe = buildRecipe(currentLiters);
+    if (volumeOutput) volumeOutput.textContent = nf.format(currentLiters);
+    if (volumeRange) volumeRange.value = currentLiters;
+    if (volumeInput) volumeInput.value = currentLiters;
+    if (containerOutput) containerOutput.textContent = `${nf.format(recipe.container)} L`;
+    if (waterOutput) waterOutput.textContent = `${nf.format(recipe.liters)} L`;
+    if (macerationOutput) macerationOutput.textContent = `${nf.format(recipe.macerationWater)} L`;
+
+    ingredientElements.forEach((element) => {
+      const item = recipe.ingredients[element.dataset.ingredient];
+      element.textContent = item.formatted.value;
+      const row = element.closest('.ingredient-row');
+      const unitLabel = row ? row.querySelector('[data-unit-label]') : null;
+      if (unitLabel) unitLabel.textContent = item.formatted.unit;
+    });
+
+    stepQuantityElements.forEach((element) => {
+      const key = element.dataset.step;
+      if (key === 'container') element.textContent = `${nf.format(recipe.container)} L`;
+      else if (key === 'water') element.textContent = `${nf.format(recipe.liters)} L`;
+      else if (key === 'maceration') element.textContent = `${nf.format(recipe.macerationWater)} L`;
+      else if (recipe.ingredients[key]) {
+        const item = recipe.ingredients[key];
+        element.textContent = `${item.formatted.value} ${item.formatted.unit}`;
+      }
+    });
+
+    presetButtons.forEach((button) => {
+      const active = Number(button.dataset.volume) === currentLiters;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+
+    if (announce && alofaStatus) {
+      alofaStatus.textContent = `Receta actualizada para ${nf.format(currentLiters)} litros.`;
+    }
+    updatePrintArea(recipe);
+    return recipe;
+  };
+
+  if (volumeRange) {
+    volumeRange.addEventListener('input', () => updateRecipe(volumeRange.value));
+  }
+  if (volumeInput) {
+    volumeInput.addEventListener('input', () => {
+      const value = Number(volumeInput.value);
+      if (Number.isFinite(value) && value >= MIN_LITERS && value <= MAX_LITERS) {
+        updateRecipe(value);
+      }
+    });
+    volumeInput.addEventListener('blur', () => {
+      const value = Number(volumeInput.value);
+      if (!Number.isFinite(value) || value < MIN_LITERS) updateRecipe(MIN_LITERS);
+      else if (value > MAX_LITERS) updateRecipe(MAX_LITERS);
+      else updateRecipe(value);
+    });
+  }
+  presetButtons.forEach((button) => {
+    button.addEventListener('click', () => updateRecipe(button.dataset.volume));
+  });
+
+  const recipeText = (recipe) => {
+    const lines = [
+      `Receta de A.L.O.F.A. para ${nf.format(recipe.liters)} litros`,
+      'Base: receta de 20 L adaptada de Montes-Rojas y Anaya-Flórez, Scientia et Technica 24(2), 340–348, 2019 (Universidad Tecnológica de Pereira / SENA).',
+      `Recipiente mínimo: ${nf.format(recipe.container)} L`,
+      `Agua de maceración: ${nf.format(recipe.macerationWater)} L`,
+      `Volumen final: ${nf.format(recipe.liters)} L`,
+      '',
+      'Ingredientes:'
+    ];
+    Object.values(recipe.ingredients).forEach((item) => {
+      lines.push(`- ${item.name}: ${item.formatted.value} ${item.formatted.unit}`);
+    });
+    lines.push(
+      '',
+      'Fermentación: 15 días, aeróbica. pH final reportado: 5,7.',
+      'Seguridad: guantes y gafas; mascarilla al pesar polvos; no sellar herméticamente el recipiente; lavarse las manos.',
+      'No mezclar A.L.O.F.A. con caldo sulfocálcico: aplicar con al menos 5 días de diferencia.'
+    );
+    return lines.join('\n');
+  };
+
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    textarea.remove();
+  };
+
+  if (copyButton) {
+    copyButton.addEventListener('click', async () => {
+      const recipe = buildRecipe(currentLiters);
+      try {
+        await copyText(recipeText(recipe));
+        if (copyFeedback) copyFeedback.textContent = 'Receta copiada al portapapeles.';
+        const original = copyButton.textContent;
+        copyButton.textContent = '¡Copiada!';
+        setTimeout(() => { copyButton.textContent = original; }, 2000);
+      } catch (error) {
+        if (copyFeedback) copyFeedback.textContent = 'No se pudo copiar. Selecciona el texto manualmente.';
+      }
+    });
+  }
+
+  if (printButton) {
+    printButton.addEventListener('click', () => {
+      updatePrintArea(buildRecipe(currentLiters));
+      document.body.classList.add('print-recipe');
+      window.print();
+    });
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('print-recipe');
+    });
+  }
+
+  updateRecipe(20, false);
+
+  /* Calculadora de caldo sulfocálcico */
+  const CALDO_BASE_LITERS = 5;
+  const CALDO_MAX_LITERS = 50;
+  const caldoVolumeRange = document.getElementById('caldoVolumeRange');
+  const caldoVolumeInput = document.getElementById('caldoVolumeInput');
+  const caldoVolumeOutput = document.getElementById('caldoVolumeOutput');
+  const caldoContainerOutput = document.getElementById('caldoContainer');
+  const caldoWaterOutput = document.getElementById('caldoWater');
+  const caldoOilOutput = document.getElementById('caldoOil');
+  const caldoStatus = document.getElementById('caldoStatus');
+  const caldoPresetButtons = Array.from(document.querySelectorAll('[data-caldo-volume]'));
+  const caldoIngredientElements = Array.from(document.querySelectorAll('[data-caldo-ingredient]'));
+  const caldoStepElements = Array.from(document.querySelectorAll('[data-caldo-step]'));
+  const caldoCopyButton = document.getElementById('caldoCopyBtn');
+  const caldoPrintButton = document.getElementById('caldoPrintBtn');
+  const caldoCopyFeedback = document.getElementById('caldoCopyFeedback');
+  const caldoStatVolume = document.getElementById('caldoStatVolume');
+  let currentCaldoLiters = CALDO_BASE_LITERS;
+
+  const buildCaldoRecipe = (liters) => {
+    const factor = liters / CALDO_BASE_LITERS;
+    const ingredients = {};
+    caldoIngredientElements.forEach((element) => {
+      const base = Number(element.dataset.base);
+      const unit = element.dataset.unit;
+      const amount = base * factor;
+      ingredients[element.dataset.caldoIngredient] = {
+        name: getIngredientName(element),
+        amount,
+        unit,
+        formatted: formatAmount(amount, unit)
+      };
+    });
+    return {
+      liters,
+      container: Math.ceil((liters * 1.5) / 5) * 5,
+      ingredients
+    };
+  };
+
+  function updateCaldoApplication() {
+    const caldoAppWater = document.getElementById('caldoAppWater');
+    const caldoAppDose = document.getElementById('caldoAppDose');
+    const caldoAppWaterOut = document.getElementById('caldoAppWaterOut');
+    const caldoAppTotal = document.getElementById('caldoAppTotal');
+    const caldoAppPumps = document.getElementById('caldoAppPumps');
+    const caldoAppBatch = document.getElementById('caldoAppBatch');
+    const caldoAppPumpLabel = document.getElementById('caldoAppPumpLabel');
+    if (!caldoAppWater || !caldoAppDose || !caldoAppWaterOut || !caldoAppTotal) return;
+    const volume = clamp(Number(caldoAppWater.value) || 20, 1, 500);
+    const doseLiters = volume * 0.04; // 40 cc de caldo por litro de agua
+    const waterLiters = volume - doseLiters;
+    const doseFormatted = formatAmount(doseLiters * 1000, 'cc');
+    caldoAppDose.textContent = `${doseFormatted.value} ${doseFormatted.unit}`;
+    caldoAppWaterOut.textContent = `${nf.format(waterLiters)} L`;
+    caldoAppTotal.textContent = `${nf.format(volume)} L`;
+    if (caldoAppPumps) caldoAppPumps.textContent = nf.format(currentCaldoLiters / doseLiters);
+    if (caldoAppBatch) caldoAppBatch.textContent = `${nf.format(currentCaldoLiters)} L`;
+    if (caldoAppPumpLabel) caldoAppPumpLabel.textContent = `${nf.format(volume)} L`;
+  }
+
+  const updateCaldoPrintArea = (recipe) => {
+    if (!printArea) return;
+    const item = (key) => recipe.ingredients[key];
+    const rows = Object.values(recipe.ingredients)
+      .map((ingredient) => `<li><strong>${ingredient.name}:</strong> ${ingredient.formatted.value} ${ingredient.formatted.unit}</li>`)
+      .join('');
+    printArea.innerHTML = `
+      <h1>Receta de caldo sulfocálcico</h1>
+      <p class="print-meta">Para ${nf.format(recipe.liters)} litros · Recipiente mínimo: ${nf.format(recipe.container)} L · Agua: ${item('agua').formatted.value} ${item('agua').formatted.unit} · Aceite para aplicar: ${item('aceite').formatted.value} ${item('aceite').formatted.unit}</p>
+      <p class="print-meta">Receta base de 5 L obtenida por reducción proporcional de la receta de 50 L de ASOHOFRUCOL. Proporción: 200 g de azufre agrícola y 100 g de cal apagada por litro de agua.</p>
+      <h2>Ingredientes</h2>
+      <ul>${rows}</ul>
+      <h2>Preparación</h2>
+      <ol>
+        <li>Prepara el lugar al aire libre, lejos de viviendas, animales, alimentos, fuentes de agua y materiales inflamables.</li>
+        <li>Usa guantes de carnaza de manga larga, careta facial, gafas de seguridad, tapabocas, delantal y botas. Ten agua abundante y un extintor a mano.</li>
+        <li>Calienta ${item('agua').formatted.value} ${item('agua').formatted.unit} de agua en un recipiente metálico resistente al fuego.</li>
+        <li>Mezcla en seco ${item('azufre').formatted.value} ${item('azufre').formatted.unit} de azufre agrícola con ${item('cal').formatted.value} ${item('cal').formatted.unit} de cal apagada. No agregues agua a esta mezcla.</li>
+        <li>Incorpora la mezcla seca poco a poco al agua hirviendo, sin dejar de revolver.</li>
+        <li>Mantén la agitación continua con un palo de madera para evitar grumos.</li>
+        <li>Cocina aproximadamente 40 minutos, a fuego controlado y con agitación constante.</li>
+        <li>Estará listo cuando cambie a color ladrillo o vino tinto, despida fuerte aroma a azufre y tenga pH alcalino mayor a 12.</li>
+        <li>Retira del fuego y deja enfriar completamente a temperatura ambiente.</li>
+        <li>Envasa en recipientes plásticos oscuros con tapa. Agrega ${item('aceite').formatted.value} ${item('aceite').formatted.unit} de aceite de cocina al lote que vas a aplicar para mejorar la adherencia.</li>
+        <li>Guarda la pasta del fondo como pasta sulfocálcica para proteger cortes de poda; agrega 50 cc de aceite por envase.</li>
+        <li>Etiqueta cada envase: «Caldo sulfocálcico — uso agrícola — no consumir», con fecha, volumen, ingredientes y responsable.</li>
+      </ol>
+      <div class="print-note"><strong>Riesgo alto:</strong> no permitas la participación de niños, adolescentes, adultos mayores ni personas sin protección. No inhales polvos ni vapores. No uses ollas ni envases alimentarios. No apliques el caldo puro.</div>
+      <div class="print-note"><strong>Uso:</strong> 800 cc por bomba de 20 L (40 cc por litro de agua), cada 8–10 días, máximo 3 aplicaciones por ciclo. No uses boquillas metálicas. Valida la dosis con un técnico agrícola.</div>
+    `;
+  };
+
+  const updateCaldoRecipe = (value, announce = true) => {
+    currentCaldoLiters = clamp(Math.round(Number(value) || CALDO_BASE_LITERS), MIN_LITERS, CALDO_MAX_LITERS);
+    const recipe = buildCaldoRecipe(currentCaldoLiters);
+    if (caldoVolumeOutput) caldoVolumeOutput.textContent = nf.format(currentCaldoLiters);
+    if (caldoVolumeRange) caldoVolumeRange.value = currentCaldoLiters;
+    if (caldoVolumeInput) caldoVolumeInput.value = currentCaldoLiters;
+    if (caldoContainerOutput) caldoContainerOutput.textContent = `${nf.format(recipe.container)} L`;
+    if (caldoWaterOutput) caldoWaterOutput.textContent = `${recipe.ingredients.agua.formatted.value} ${recipe.ingredients.agua.formatted.unit}`;
+    if (caldoOilOutput) caldoOilOutput.textContent = `${recipe.ingredients.aceite.formatted.value} ${recipe.ingredients.aceite.formatted.unit}`;
+    if (caldoStatVolume) caldoStatVolume.textContent = `${nf.format(currentCaldoLiters)} L`;
+
+    caldoIngredientElements.forEach((element) => {
+      const ingredient = recipe.ingredients[element.dataset.caldoIngredient];
+      element.textContent = ingredient.formatted.value;
+      const row = element.closest('.ingredient-row');
+      const unitLabel = row ? row.querySelector('[data-caldo-unit-label]') : null;
+      if (unitLabel) unitLabel.textContent = ingredient.formatted.unit;
+    });
+
+    caldoStepElements.forEach((element) => {
+      const key = element.dataset.caldoStep;
+      if (key === 'agua' || key === 'lote') {
+        element.textContent = `${nf.format(currentCaldoLiters)} L`;
+      } else if (recipe.ingredients[key]) {
+        const ingredient = recipe.ingredients[key];
+        element.textContent = `${ingredient.formatted.value} ${ingredient.formatted.unit}`;
+      }
+    });
+
+    caldoPresetButtons.forEach((button) => {
+      const active = Number(button.dataset.caldoVolume) === currentCaldoLiters;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+
+    if (announce && caldoStatus) {
+      caldoStatus.textContent = `Receta actualizada para ${nf.format(currentCaldoLiters)} litros.`;
+    }
+    updateCaldoPrintArea(recipe);
+    updateCaldoApplication();
+    return recipe;
+  };
+
+  if (caldoVolumeRange) {
+    caldoVolumeRange.addEventListener('input', () => updateCaldoRecipe(caldoVolumeRange.value));
+  }
+  if (caldoVolumeInput) {
+    caldoVolumeInput.addEventListener('input', () => {
+      const value = Number(caldoVolumeInput.value);
+      if (Number.isFinite(value) && value >= MIN_LITERS && value <= CALDO_MAX_LITERS) {
+        updateCaldoRecipe(value);
+      }
+    });
+    caldoVolumeInput.addEventListener('blur', () => {
+      const value = Number(caldoVolumeInput.value);
+      if (!Number.isFinite(value) || value < MIN_LITERS) updateCaldoRecipe(MIN_LITERS);
+      else if (value > CALDO_MAX_LITERS) updateCaldoRecipe(CALDO_MAX_LITERS);
+      else updateCaldoRecipe(value);
+    });
+  }
+  caldoPresetButtons.forEach((button) => {
+    button.addEventListener('click', () => updateCaldoRecipe(button.dataset.caldoVolume));
+  });
+
+  const caldoRecipeText = (recipe) => {
+    const lines = [
+      `Receta de caldo sulfocálcico para ${nf.format(recipe.liters)} litros`,
+      'Base: receta de 5 L obtenida por reducción proporcional de la receta de 50 L de ASOHOFRUCOL.',
+      `Recipiente mínimo: ${nf.format(recipe.container)} L`,
+      '',
+      'Ingredientes:'
+    ];
+    Object.values(recipe.ingredients).forEach((ingredient) => {
+      lines.push(`- ${ingredient.name}: ${ingredient.formatted.value} ${ingredient.formatted.unit}`);
+    });
+    lines.push(
+      '',
+      'Proporción: 200 g de azufre agrícola y 100 g de cal apagada por litro de agua.',
+      'Preparación: cocinar aproximadamente 40 minutos con agitación continua. Listo con color ladrillo o vino tinto y pH mayor a 12.',
+      'Uso: 800 cc por bomba de 20 L (40 cc por litro de agua), cada 8–10 días, máximo 3 aplicaciones por ciclo.',
+      'Riesgo alto: solo adultos capacitados, con guantes de carnaza, careta facial, gafas, tapabocas, delantal y botas. No usar envases alimentarios ni aplicar el caldo puro.',
+      'El aceite de cocina se agrega a la porción que se va a aplicar: 5 cc por litro de caldo. Para la pasta, 50 cc por envase.'
+    );
+    return lines.join('\n');
+  };
+
+  const caldoAppWaterInput = document.getElementById('caldoAppWater');
+  if (caldoAppWaterInput) {
+    caldoAppWaterInput.addEventListener('input', updateCaldoApplication);
+    caldoAppWaterInput.addEventListener('blur', () => {
+      caldoAppWaterInput.value = clamp(Number(caldoAppWaterInput.value) || 20, 1, 500);
+      updateCaldoApplication();
+    });
+  }
+
+  if (caldoCopyButton) {
+    caldoCopyButton.addEventListener('click', async () => {
+      const recipe = buildCaldoRecipe(currentCaldoLiters);
+      try {
+        await copyText(caldoRecipeText(recipe));
+        if (caldoCopyFeedback) caldoCopyFeedback.textContent = 'Receta de caldo copiada al portapapeles.';
+        const original = caldoCopyButton.textContent;
+        caldoCopyButton.textContent = '¡Copiada!';
+        setTimeout(() => { caldoCopyButton.textContent = original; }, 2000);
+      } catch (error) {
+        if (caldoCopyFeedback) caldoCopyFeedback.textContent = 'No se pudo copiar. Selecciona el texto manualmente.';
+      }
+    });
+  }
+
+  if (caldoPrintButton) {
+    caldoPrintButton.addEventListener('click', () => {
+      updateCaldoPrintArea(buildCaldoRecipe(currentCaldoLiters));
+      document.body.classList.add('print-recipe');
+      window.print();
+    });
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('print-recipe');
+    });
+  }
+
+  updateCaldoRecipe(CALDO_BASE_LITERS, false);
+
+  /* Calculadora de aplicación */
+  const appWater = document.getElementById('appWater');
+  const appPercentInputs = Array.from(document.querySelectorAll('input[name="appPercent"]'));
+  const appAlofa = document.getElementById('appAlofa');
+  const appWaterOut = document.getElementById('appWaterOut');
+  const appTotal = document.getElementById('appTotal');
+  const updateApplication = () => {
+    if (!appWater || !appAlofa || !appWaterOut || !appTotal) return;
+    const volume = clamp(Number(appWater.value) || 1, 1, 500);
+    const selected = appPercentInputs.find((input) => input.checked);
+    const percent = selected ? Number(selected.value) : 4;
+    const alofa = (volume * percent) / 100; // litros de A.L.O.F.A.
+    const water = volume - alofa; // litros de agua
+    appAlofa.textContent = alofa >= 1
+      ? `${nf.format(alofa)} L`
+      : `${nf.format(alofa * 1000)} mL`;
+    appWaterOut.textContent = `${nf.format(water)} L`;
+    appTotal.textContent = `${nf.format(volume)} L`;
+  };
+  if (appWater) {
+    appWater.addEventListener('input', updateApplication);
+    appWater.addEventListener('blur', () => {
+      appWater.value = clamp(Number(appWater.value) || 1, 1, 500);
+      updateApplication();
+    });
+    appPercentInputs.forEach((input) => input.addEventListener('change', updateApplication));
+    updateApplication();
+  }
+})();
+</script>
+</body>
+</html>
