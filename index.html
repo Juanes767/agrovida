@@ -376,6 +376,12 @@
   .steps-progress progress { width:100%; height:8px; accent-color:var(--fern); }
   .step-check { display:inline-flex; align-items:center; gap:.45rem; margin-top:.6rem; font-size:.75rem; color:var(--moss); cursor:pointer; }
   .step-check input { accent-color:var(--fern); width:16px; height:16px; }
+  #a-pasos .step-facts, #c-pasos .step-facts { display:flex; flex-wrap:wrap; gap:.4rem; list-style:none; margin-top:.7rem; }
+  #a-pasos .step-facts li { display:inline-flex; align-items:baseline; gap:.25rem; background:rgba(74,144,104,.08); border:1px solid rgba(74,144,104,.16); border-radius:50px; padding:.28rem .62rem; font-size:.72rem; color:var(--mid); line-height:1.35; }
+  #c-pasos .step-facts li { display:inline-flex; align-items:baseline; gap:.25rem; background:rgba(212,184,64,.08); border:1px solid rgba(212,184,64,.18); border-radius:50px; padding:.28rem .62rem; font-size:.72rem; color:rgba(255,255,255,.68); line-height:1.35; }
+  #a-pasos .step-facts strong, #c-pasos .step-facts strong { font-weight:700; }
+  #a-pasos .step-facts strong { color:var(--forest); }
+  #c-pasos .step-facts strong { color:var(--sulfur); }
   #resetStepsBtn { margin-top:1rem; }
 
   /* CALCULADORA DE APLICACIÓN */
@@ -732,7 +738,7 @@
             </div>
           </div>
 
-          <p class="calc-help" style="margin:0 0 .5rem;">18 ingredientes · desplázate para ver la lista completa</p>
+          <p class="calc-help" style="margin:0 0 .5rem;">18 ingredientes · desplázate para ver la lista. Las cantidades cambian con el volumen elegido.</p>
           <div class="ingredient-table" role="table" aria-label="Ingredientes para preparar A.L.O.F.A.">
             <div class="ingredient-row ingredient-head" role="row">
               <span role="columnheader">Ingrediente</span>
@@ -907,7 +913,7 @@
 
         <!-- Pasos -->
         <div id="a-pasos" class="tab-panel" role="tabpanel" aria-labelledby="tab-a-pasos" tabindex="0">
-          <p class="tab-intro">Pasos adaptados de la receta de 400 L del artículo, reducidos proporcionalmente a 20 L. Marca cada paso al terminarlo.</p>
+          <p class="tab-intro">Receta base de 20 L. Las cantidades se ajustan al volumen elegido en la calculadora. Marca cada paso al terminarlo.</p>
           <div class="steps-progress">
             <div class="steps-progress-text">
               <strong id="stepsProgressLabel">0 de 7 pasos completados</strong>
@@ -919,24 +925,44 @@
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--fern)">1</div><div class="step-line"></div></div>
               <div class="step-body">
-                <h4>Prepara el recipiente y macera las plantas</h4>
-                <p>Usa un recipiente limpio de al menos <strong data-step="container">30 L</strong>, libre de residuos de agroquímicos. Macera <strong data-step="boton_oro">4 kg</strong> de botón de oro y <strong data-step="ramio">1 kg</strong> de ramio en <strong data-step="maceration">10 L</strong> de agua potable.</p>
+                <h4>Macera las plantas</h4>
+                <p>Usa un recipiente limpio, sin residuos de agroquímicos, y macera las plantas en agua potable.</p>
+                <ul class="step-facts">
+                  <li><strong data-step="container">30 L</strong> recipiente mínimo</li>
+                  <li><strong data-step="maceration">10 L</strong> agua de maceración</li>
+                  <li><strong data-step="boton_oro">4 kg</strong> botón de oro</li>
+                  <li><strong data-step="ramio">1 kg</strong> ramio</li>
+                </ul>
                 <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 1 como completado"/> <span>Paso completado</span></label>
               </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--fern)">2</div><div class="step-line"></div></div>
               <div class="step-body">
-                <h4>Diluye los ácidos y el sulfato de cobre</h4>
-                <p>En 500 mL de agua, diluye el ácido ascórbico (<strong data-step="acido_ascorbico">5 g</strong>) y el ácido cítrico (<strong data-step="acido_citrico">5 g</strong>) junto con el sulfato de cobre (<strong data-step="sulfato_cobre">100 g</strong>); agrega a la mezcla vegetal y revuelve suavemente.</p>
+                <h4>Disuelve los ácidos y el cobre</h4>
+                <p>Diluye los ácidos y el sulfato de cobre en agua. Agrega a la mezcla vegetal y revuelve suavemente.</p>
+                <ul class="step-facts">
+                  <li><strong data-step="acido_ascorbico">5 g</strong> ácido ascórbico</li>
+                  <li><strong data-step="acido_citrico">5 g</strong> ácido cítrico</li>
+                  <li><strong data-step="sulfato_cobre">100 g</strong> sulfato de cobre</li>
+                  <li><strong>500 mL</strong> agua</li>
+                </ul>
                 <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 2 como completado"/> <span>Paso completado</span></label>
               </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--fern)">3</div><div class="step-line"></div></div>
               <div class="step-body">
-                <h4>Agrega los sulfatos (el hierro va al final)</h4>
-                <p>Diluye por separado los sulfatos de zinc (<strong data-step="sulfato_zinc">100 g</strong>), magnesio (<strong data-step="sulfato_magnesio">100 g</strong>), manganeso (<strong data-step="sulfato_manganeso">100 g</strong>), potasio (<strong data-step="sulfato_potasio">100 g</strong>) y calcio (<strong data-step="sulfato_calcio">100 g</strong>), cada uno en 500 mL de agua con los ácidos, y agrégalos a la mezcla. El sulfato de hierro se reserva para el final.</p>
+                <h4>Agrega los sulfatos</h4>
+                <p>Diluye cada sulfato por separado con los ácidos y agrégalos a la mezcla. Reserva el hierro para el final.</p>
+                <ul class="step-facts">
+                  <li><strong>500 mL</strong> agua por sulfato</li>
+                  <li><strong data-step="sulfato_zinc">100 g</strong> sulfato de zinc</li>
+                  <li><strong data-step="sulfato_magnesio">100 g</strong> sulfato de magnesio</li>
+                  <li><strong data-step="sulfato_manganeso">100 g</strong> sulfato de manganeso</li>
+                  <li><strong data-step="sulfato_potasio">100 g</strong> sulfato de potasio</li>
+                  <li><strong data-step="sulfato_calcio">100 g</strong> sulfato de calcio</li>
+                </ul>
                 <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 3 como completado"/> <span>Paso completado</span></label>
               </div>
             </div>
@@ -944,7 +970,12 @@
               <div class="step-left"><div class="step-num" style="background:var(--fern)">4</div><div class="step-line"></div></div>
               <div class="step-body">
                 <h4>Disuelve el ácido bórico</h4>
-                <p>Diluye el ácido bórico (<strong data-step="acido_borico">100 g</strong>) en 500 mL de agua caliente (70–80 °C) y agrégalo a la mezcla.</p>
+                <p>Disuelve el ácido bórico en agua caliente y agrégalo a la mezcla.</p>
+                <ul class="step-facts">
+                  <li><strong data-step="acido_borico">100 g</strong> ácido bórico</li>
+                  <li><strong>500 mL</strong> agua</li>
+                  <li><strong>70–80 °C</strong></li>
+                </ul>
                 <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 4 como completado"/> <span>Paso completado</span></label>
               </div>
             </div>
@@ -952,7 +983,15 @@
               <div class="step-left"><div class="step-num" style="background:var(--fern)">5</div><div class="step-line"></div></div>
               <div class="step-body">
                 <h4>Miel, vitaminas y levadura</h4>
-                <p>Diluye la miel de purga (<strong data-step="miel">1 kg</strong>) y las vitaminas (<strong data-step="vitaminas">60 g</strong>), cada una en 500 mL de agua, y agrégalas. Activa la levadura (<strong data-step="levadura">50 g</strong>) en 500 mL de agua a 40 °C con 5 g de miel; deja reposar 10 minutos y agrégala a la mezcla.</p>
+                <p>Diluye la miel y las vitaminas por separado y agrégalas. Activa la levadura y deja reposar antes de incorporarla.</p>
+                <ul class="step-facts">
+                  <li><strong data-step="miel">1 kg</strong> miel de purga</li>
+                  <li><strong data-step="vitaminas">60 g</strong> vitaminas</li>
+                  <li><strong data-step="levadura">50 g</strong> levadura seca</li>
+                  <li><strong>500 mL</strong> agua por dilución</li>
+                  <li><strong>5 g</strong> miel para activar</li>
+                  <li><strong>40 °C</strong> y <strong>10 min</strong> de reposo</li>
+                </ul>
                 <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 5 como completado"/> <span>Paso completado</span></label>
               </div>
             </div>
@@ -960,15 +999,28 @@
               <div class="step-left"><div class="step-num" style="background:var(--fern)">6</div><div class="step-line"></div></div>
               <div class="step-body">
                 <h4>Completa los minerales y mide el pH</h4>
-                <p>Agrega los ácidos húmicos y fúlvicos (<strong data-step="humicos">757 mL</strong>) y la fosforita del Huila (<strong data-step="fosforita">1 kg</strong>); suma el sulfato de hierro reservado (<strong data-step="sulfato_hierro">100 g</strong>) y, por último, el óxido de silicio (<strong data-step="oxido_silicio">200 g</strong>) diluido en 500 mL de agua. Mezcla 15 minutos y mide el pH.</p>
+                <p>Agrega los húmicos, la fosforita y el hierro reservado. Diluye el óxido de silicio, agrégalo, mezcla y mide el pH.</p>
+                <ul class="step-facts">
+                  <li><strong data-step="humicos">757 mL</strong> húmicos y fúlvicos</li>
+                  <li><strong data-step="fosforita">1 kg</strong> fosforita del Huila</li>
+                  <li><strong data-step="sulfato_hierro">100 g</strong> sulfato de hierro</li>
+                  <li><strong data-step="oxido_silicio">200 g</strong> óxido de silicio</li>
+                  <li><strong>500 mL</strong> agua para el óxido</li>
+                  <li><strong>15 min</strong> de mezcla</li>
+                </ul>
                 <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 6 como completado"/> <span>Paso completado</span></label>
               </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--fern)">7</div></div>
               <div class="step-body">
-                <h4>Fermenta, filtra y ajusta el volumen</h4>
-                <p>Tapa el recipiente y deja fermentar aeróbicamente durante 15 días. Retira el material vegetal con cernidor plástico y filtro, y ajusta el volumen final a <strong data-step="water">20 L</strong>. El pH final reportado es 5,7.</p>
+                <h4>Fermenta, filtra y ajusta</h4>
+                <p>Tapa el recipiente y deja fermentar aeróbicamente. Filtra el material vegetal con cernidor plástico y filtro, y ajusta el volumen final.</p>
+                <ul class="step-facts">
+                  <li><strong>15 días</strong> de fermentación</li>
+                  <li><strong data-step="water">20 L</strong> volumen final</li>
+                  <li><strong>pH 5,7</strong> final reportado</li>
+                </ul>
                 <label class="step-check"><input type="checkbox" data-step-check aria-label="Marcar paso 7 como completado"/> <span>Paso completado</span></label>
               </div>
             </div>
@@ -1219,7 +1271,7 @@
 
         <!-- Pasos caldo -->
         <div id="c-pasos" class="tab-panel" role="tabpanel" aria-labelledby="tab-c-pasos" tabindex="0">
-          <p class="tab-intro" style="color:rgba(255,255,255,.55);">Pasos de la guía de ASOHOFRUCOL para un lote de <strong style="color:var(--sage)" data-caldo-step="lote">5 L</strong>. Cocina siempre al aire libre y con la protección completa.</p>
+          <p class="tab-intro" style="color:rgba(255,255,255,.55);">Receta base de 5 L. Las cantidades se ajustan al volumen elegido en la calculadora. Cocina al aire libre y con protección completa.</p>
           <div class="info-panel" style="margin:0 0 1.5rem;">
             <h3>🧰 Materiales</h3>
             <div class="ingredient-list" style="margin-bottom:0;">
@@ -1241,51 +1293,145 @@
           <div class="steps">
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--amber)">1</div><div class="step-line"></div></div>
-              <div class="step-body"><h4>Prepara el lugar</h4><p>Trabaja en un lugar apartado de la casa, preferiblemente al aire libre, lejos de niños, animales, alimentos, fuentes de agua y materiales inflamables.</p></div>
+              <div class="step-body">
+                <h4>Prepara el lugar</h4>
+                <p>Trabaja al aire libre, en un lugar apartado de la casa y lejos de personas sin protección.</p>
+                <ul class="step-facts">
+                  <li><strong>Al aire libre</strong></li>
+                  <li><strong>Lejos</strong> de niños y animales</li>
+                  <li><strong>Lejos</strong> de alimentos, fuentes de agua e inflamables</li>
+                </ul>
+              </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--amber)">2</div><div class="step-line"></div></div>
-              <div class="step-body"><h4>Protégete</h4><p>Usa guantes de carnaza de manga larga, careta facial, gafas de seguridad, tapabocas, delantal y botas. Ten a mano agua abundante para enjuagar y un extintor adecuado.</p></div>
+              <div class="step-body">
+                <h4>Protégete</h4>
+                <p>Usa el equipo completo y ten a mano agua abundante para enjuagar y un extintor adecuado.</p>
+                <ul class="step-facts">
+                  <li><strong>Guantes</strong> de carnaza, manga larga</li>
+                  <li><strong>Careta</strong> y gafas</li>
+                  <li><strong>Tapabocas</strong>, delantal y botas</li>
+                  <li><strong>Agua</strong> para enjuague</li>
+                  <li><strong>Extintor</strong> a mano</li>
+                </ul>
+              </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--amber)">3</div><div class="step-line"></div></div>
-              <div class="step-body"><h4>Calienta el agua</h4><p>Coloca <strong style="color:var(--sage)" data-caldo-step="agua">5 L</strong> de agua en un recipiente metálico resistente al fuego y llévala a ebullición.</p></div>
+              <div class="step-body">
+                <h4>Calienta el agua</h4>
+                <p>Pon el agua en un recipiente metálico resistente al fuego y llévala a ebullición.</p>
+                <ul class="step-facts">
+                  <li><strong data-caldo-step="agua">5 L</strong> de agua</li>
+                  <li><strong>Hervir</strong></li>
+                </ul>
+              </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--amber)">4</div><div class="step-line"></div></div>
-              <div class="step-body"><h4>Mezcla en seco</h4><p>En otro recipiente, mezcla en seco <strong style="color:var(--sage)" data-caldo-step="azufre">1 kg</strong> de azufre agrícola con <strong style="color:var(--sage)" data-caldo-step="cal">500 g</strong> de cal apagada. No agregues agua a esta mezcla.</p></div>
+              <div class="step-body">
+                <h4>Mezcla en seco</h4>
+                <p>En otro recipiente, mezcla en seco el azufre y la cal apagada. No agregues agua.</p>
+                <ul class="step-facts">
+                  <li><strong data-caldo-step="azufre">1 kg</strong> azufre agrícola</li>
+                  <li><strong data-caldo-step="cal">500 g</strong> cal apagada</li>
+                  <li><strong>Sin agua</strong></li>
+                </ul>
+              </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--amber)">5</div><div class="step-line"></div></div>
-              <div class="step-body"><h4>Incorpora la mezcla seca</h4><p>Agrega la mezcla poco a poco al agua hirviendo, sin dejar de revolver.</p></div>
+              <div class="step-body">
+                <h4>Incorpora la mezcla seca</h4>
+                <p>Agrega la mezcla poco a poco al agua hirviendo, sin dejar de revolver.</p>
+                <ul class="step-facts">
+                  <li><strong>Poco a poco</strong></li>
+                  <li><strong>Agua hirviendo</strong></li>
+                  <li><strong>Sin parar</strong> de revolver</li>
+                </ul>
+              </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--amber)">6</div><div class="step-line"></div></div>
-              <div class="step-body"><h4>Revuelve sin parar</h4><p>Usa un palo de madera y mantén la agitación constante para evitar grumos.</p></div>
+              <div class="step-body">
+                <h4>Revuelve sin parar</h4>
+                <p>Usa un palo de madera y mantén la agitación constante para evitar grumos.</p>
+                <ul class="step-facts">
+                  <li><strong>Palo de madera</strong></li>
+                  <li><strong>Sin grumos</strong></li>
+                </ul>
+              </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--amber)">7</div><div class="step-line"></div></div>
-              <div class="step-body"><h4>Cocina 40 minutos</h4><p>Mantén la cocción y la agitación continua durante aproximadamente <strong style="color:var(--sage)">40 minutos</strong>, a fuego controlado.</p></div>
+              <div class="step-body">
+                <h4>Cocina 40 minutos</h4>
+                <p>Mantén la cocción a fuego controlado, sin dejar de revolver.</p>
+                <ul class="step-facts">
+                  <li><strong>40 min</strong> de cocción</li>
+                  <li><strong>Agitación continua</strong></li>
+                  <li><strong>Fuego controlado</strong></li>
+                </ul>
+              </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--amber)">8</div><div class="step-line"></div></div>
-              <div class="step-body"><h4>Verifica el punto</h4><p>Estará listo cuando cambie de tono amarillento a <strong style="color:var(--sage)">color ladrillo o vino tinto</strong>, despida fuerte aroma a azufre y tenga <strong style="color:var(--sage)">pH alcalino mayor a 12</strong>.</p></div>
+              <div class="step-body">
+                <h4>Verifica el punto</h4>
+                <p>Estará listo cuando cambie de color, despida fuerte aroma a azufre y tenga pH alcalino.</p>
+                <ul class="step-facts">
+                  <li><strong>Color ladrillo</strong> o vino tinto</li>
+                  <li><strong>Aroma</strong> a azufre</li>
+                  <li><strong>pH &gt; 12</strong></li>
+                </ul>
+              </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--amber)">9</div><div class="step-line"></div></div>
-              <div class="step-body"><h4>Enfría por completo</h4><p>Retíralo del fuego y déjalo enfriar a temperatura ambiente antes de manipularlo o empacarlo.</p></div>
+              <div class="step-body">
+                <h4>Enfría por completo</h4>
+                <p>Retíralo del fuego y déjalo enfriar antes de manipularlo o empacarlo.</p>
+                <ul class="step-facts">
+                  <li><strong>Temperatura ambiente</strong></li>
+                  <li><strong>Antes</strong> de empacar</li>
+                </ul>
+              </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--amber)">10</div><div class="step-line"></div></div>
-              <div class="step-body"><h4>Empaca y mejora la adherencia</h4><p>Envasa el líquido en recipientes plásticos oscuros con tapa. Agrega <strong style="color:var(--sage)" data-caldo-step="aceite">25 cc</strong> de aceite de cocina al lote de <strong style="color:var(--sage)" data-caldo-step="lote">5 L</strong> de caldo que vas a aplicar.</p></div>
+              <div class="step-body">
+                <h4>Empaca y mejora la adherencia</h4>
+                <p>Envasa el líquido en recipientes plásticos oscuros con tapa y agrega el aceite a la porción que vas a aplicar.</p>
+                <ul class="step-facts">
+                  <li><strong>Envases oscuros</strong> con tapa</li>
+                  <li><strong data-caldo-step="aceite">25 cc</strong> aceite para aplicar</li>
+                  <li><strong data-caldo-step="lote">5 L</strong> de caldo</li>
+                </ul>
+              </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--amber)">11</div><div class="step-line"></div></div>
-              <div class="step-body"><h4>Aprovecha la pasta</h4><p>Guarda la pasta del fondo como pasta sulfocálcica para proteger cortes de poda; si la envasas, agrega <strong style="color:var(--sage)">50 cc de aceite de cocina por envase</strong>.</p></div>
+              <div class="step-body">
+                <h4>Aprovecha la pasta</h4>
+                <p>Guarda la pasta del fondo como pasta sulfocálcica para proteger cortes de poda; si la envasas, agrega aceite.</p>
+                <ul class="step-facts">
+                  <li><strong>Pasta sulfocálcica</strong> para poda</li>
+                  <li><strong>50 cc</strong> de aceite por envase</li>
+                </ul>
+              </div>
             </div>
             <div class="step">
               <div class="step-left"><div class="step-num" style="background:var(--amber)">12</div></div>
-              <div class="step-body"><h4>Etiqueta y almacena</h4><p>Marca cada envase: «Caldo sulfocálcico — uso agrícola — no consumir», con fecha de elaboración, volumen, ingredientes y nombre del responsable. Guárdalos cerrados e identificados, protegidos del sol, la lluvia, los niños y los animales.</p></div>
+              <div class="step-body">
+                <h4>Etiqueta y almacena</h4>
+                <p>Marca cada envase: «Caldo sulfocálcico — uso agrícola — no consumir», con fecha, volumen, ingredientes y responsable. Guárdalos cerrados y protegidos del sol, la lluvia, los niños y los animales.</p>
+                <ul class="step-facts">
+                  <li><strong>No consumir</strong></li>
+                  <li><strong>Fecha</strong> y responsable</li>
+                  <li><strong>Cerrado</strong> y bajo sombra</li>
+                </ul>
+              </div>
             </div>
           </div>
           <p class="warn-note">Nunca pruebes la mezcla con las manos ni inhales los vapores. Si no tienes experiencia, prepara el caldo con acompañamiento técnico.</p>
